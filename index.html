@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noelia Intriago</title>
-<meta name="description" content="Noelia Intriago: full-stack developer building ERP software with Laravel and Vue.js, finishing a master's in cybersecurity.">
+<meta name="description" content="Noelia Intriago, full-stack developer focused on ERP systems with Laravel and Vue.js, finishing a master's in cybersecurity.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
   /* Apply the saved theme before paint to avoid a flash */
@@ -12,13 +12,13 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="hero">
-  <nav class="nav">
+<nav class="nav" id="nav">
+  <div class="nav-in">
     <a class="logo" href="#top" aria-label="Home">nols</a>
     <div class="nav-links">
       <a href="#work">Work</a>
@@ -30,16 +30,20 @@
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
       </button>
     </div>
-  </nav>
+  </div>
+</nav>
+
+<header class="hero">
 
   <div class="hero-body" id="top">
     <div class="hero-text">
       <h1>Noelia Intriago</h1>
-      <p class="lede">Full-stack developer building ERP software with Laravel and Vue.js, and finishing a master's in cybersecurity.</p>
+      <p class="lede">Full-stack developer. I build ERP software with Laravel and Vue.js, and I care most about one thing: making business processes easy to follow.</p>
     </div>
     <div class="hero-side">
-      <p>I like the conversation that happens before the code: how a process really works, where people get stuck, and how a screen can guide them through it correctly. I'd like to bring that to more ERP projects.</p>
-      <p class="status"><span class="dot" aria-hidden="true"></span>Not looking for a new job, but open to ERP collaborations.</p>
+      <p>My favourite part of the job happens before the code: sitting with the people who run a process, finding where it gets confusing, and turning it into screens where the right path is the obvious one.</p>
+      <p>I'm also finishing a master's in cybersecurity, and building an attack lab to turn that theory into practice.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Happily employed, and open to collaborating on ERP projects.</p>
       <div class="links">
         <a class="btn primary" href="https://github.com/NoeliaIntriago" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">LinkedIn</a>
@@ -50,22 +54,22 @@
   <ol class="route" aria-label="Path so far">
     <li class="stop">
       <span class="when">Feb 2023</span>
-      <strong>Software developer</strong>
-      <span>Industrial Pesquera Santa Priscila</span>
+      <strong>Joined Santa Priscila</strong>
+      <span>Software developer on the company ERP</span>
     </li>
     <li class="stop">
       <span class="when">2024</span>
-      <strong>Computing Science Engineer</strong>
-      <span>ESPOL</span>
+      <strong>Graduated from ESPOL</strong>
+      <span>Computing Science Engineering</span>
     </li>
     <li class="stop now">
       <span class="when">Now</span>
       <strong>Master's in Cybersecurity</strong>
-      <span>UEES, final project in progress</span>
+      <span>UEES, working on my final project</span>
     </li>
     <li class="stop next">
       <span class="when">Next</span>
-      <strong>More ERP projects</strong>
+      <strong>More ERP collaborations</strong>
       <span>Processes people can actually follow</span>
     </li>
   </ol>
@@ -76,24 +80,24 @@
     <div class="wrap two">
       <div>
         <h2>Work</h2>
-        <p class="section-lead">Ecuador-based, working in production on an ERP that runs real business processes every day.</p>
+        <p class="section-lead">Almost four years on an ERP that runs real business processes every day.</p>
       </div>
       <div class="jobs">
         <article class="job">
           <div class="job-head">
             <h3>Software developer</h3>
-            <span class="date">Feb 2023 to now</span>
+            <span class="date">Feb 2023 – now</span>
           </div>
           <p class="org">Industrial Pesquera Santa Priscila</p>
-          <p>Part of the team developing the company's ERP with Laravel and Vue.js. I work across the stack, and I most enjoy finding user-friendly ways to handle a process properly: fewer steps, clearer states, and screens that make the right path the easy one.</p>
+          <p>I develop features across the company's Laravel and Vue.js ERP, from the database to the interface. Much of my work starts as a conversation with the teams who use it: mapping how a process really runs, then shaping the screens so it stays correct without slowing anyone down.</p>
         </article>
         <article class="job">
           <div class="job-head">
             <h3>Master's in Cybersecurity</h3>
-            <span class="date">Finishing</span>
+            <span class="date">In progress</span>
           </div>
           <p class="org">UEES</p>
-          <p>Strong on theory; my final project is where I'm turning it into hands-on practice, with a full attack lab built from scratch.</p>
+          <p>The coursework gave me the theory. My final project, <a href="#projects">php2shell-lab</a>, is where I'm building the hands-on side by reproducing a real web attack end to end.</p>
         </article>
         <article class="job">
           <div class="job-head">
@@ -101,6 +105,7 @@
             <span class="date">2024</span>
           </div>
           <p class="org">ESPOL</p>
+          <p>Graduation project: <a href="#projects">Dashboard ShriMP</a>, a machine-learning forecast for shrimp feed production.</p>
         </article>
       </div>
     </div>
@@ -108,7 +113,11 @@
 
   <section class="band tint" id="projects">
     <div class="wrap">
-      <h2>Projects</h2>
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p class="section-lead">Things I built to solve my own problems, finish a degree, or learn something properly.</p>
+      </div>
+      <div id="featured"></div>
       <div class="projects" id="project-list"></div>
     </div>
   </section>
@@ -117,7 +126,7 @@
     <div class="wrap two">
       <div>
         <h2>Skills</h2>
-        <p class="section-lead">Vue.js is my strongest tool. The rest I've used on real projects, some more deeply than others.</p>
+        <p class="section-lead">Vue.js is where I'm strongest. The rest I've used at work or in my own projects.</p>
       </div>
       <div class="skills" id="skill-list"></div>
     </div>
@@ -127,15 +136,15 @@
 <footer class="contact" id="contact">
   <div class="wrap two">
     <div>
-      <h2>Let's talk about processes</h2>
-      <p>If you're building an ERP and want someone who cares about how the workflow feels, I'd be glad to hear about it.</p>
+      <h2>Building an ERP? Let's talk.</h2>
+      <p>I enjoy working out how a process should flow before anyone writes code. If that would help your team, send me a message.</p>
     </div>
     <div class="links end">
-      <a class="btn primary" href="https://github.com/NoeliaIntriago" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/NoeliaIntriago" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="fine wrap">© <span id="year">2026</span> Noelia Intriago. Ecuador.</p>
+  <p class="fine wrap">© <span id="year">2026</span> Noelia Intriago, Ecuador</p>
 </footer>
 
 <script src="main.js"></script>
