@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noelia Intriago CV</title>
+<!-- Source for the CV PDFs. Regenerate with the commands in README.md -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  html, body { height: 297mm; overflow: hidden; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10pt/1.5 Geist, system-ui, sans-serif; color: #1a0f1f; background: #fff; }
+  .page { width: 210mm; padding: 14mm 16mm 10mm; display: grid; grid-template-columns: 1fr 58mm; gap: 0 10mm; align-content: start; }
+  header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 8mm; padding-bottom: 6mm; margin-bottom: 7mm; border-bottom: 2px solid #c2255c; }
+  h1 { font-size: 30pt; font-weight: 300; letter-spacing: -.04em; line-height: 1; margin: 0; }
+  .role { font-size: 12pt; margin-top: 3mm; color: #5b4a63; }
+  .contact { list-style: none; margin: 0; padding: 0; text-align: right; font: 8.5pt/1.7 "Geist Mono", monospace; }
+  .contact a { color: #1a0f1f; text-decoration: none; }
+  h2 { font-size: 9pt; font-weight: 600; color: #c2255c; margin: 0 0 3mm; }
+  section { margin-bottom: 6mm; }
+  .item { margin-bottom: 4mm; }
+  .item-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  h3 { font-size: 10.5pt; font-weight: 600; margin: 0; }
+  .date { font: 8.5pt "Geist Mono", monospace; color: #5b4a63; white-space: nowrap; }
+  .org { color: #c2255c; font-weight: 500; }
+  p { margin: 1mm 0 0; }
+  .muted { color: #5b4a63; }
+  .side { border-left: 1px solid #e5d6df; padding-left: 6mm; }
+  .tags { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 1.5mm; }
+  .tags li { font: 8pt "Geist Mono", monospace; background: #f4eaf0; padding: .8mm 2mm; border-radius: 1.2mm; }
+  .group { margin-bottom: 4mm; }
+  .group h3 { font-size: 9pt; margin-bottom: 1.5mm; }
+</style>
+</head>
+<body>
+<div class="page" id="cv"></div>
+<script>
+{
+  const lang = new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en';
+  document.documentElement.lang = lang;
+  const T = {
+    en: {
+      role: 'Full-stack developer, ERP systems',
+      profile: 'Profile',
+      summary: "Full-stack developer with almost four years building an ERP with Laravel and Vue.js. I focus on making business processes easy to follow: understanding how a process really runs, then designing screens that keep it correct without slowing people down. Finishing a master's in cybersecurity.",
+      experience: 'Experience',
+      job: 'Software developer', jobDate: 'Feb 2023 – present',
+      jobText: "Develop features across the company's Laravel and Vue.js ERP, from database to interface. Work with the teams who use it to map processes and turn them into clear, reliable screens.",
+      education: 'Education',
+      master: "Master's in Cybersecurity", masterDate: 'In progress',
+      masterText: 'Final project: php2shell-lab, an isolated lab that recreates a php2shell attack and lateral movement from a DMZ into a Windows domain, monitored with Wazuh.',
+      degree: 'Computing Science Engineer', degreeText: 'Graduation project: Dashboard ShriMP, a machine-learning forecast of shrimp feed production.',
+      projects: 'Selected projects',
+      p: [
+        ['DevActivityLog', '2025', 'Web app that turns freelance activity logs into PDF reports ready to sign. Vue 3, TypeScript, PrimeVue, pdfmake.'],
+        ['Dashboard ShriMP', '2024', 'ML forecast of shrimp feed production from climate and seasonal data, delivered in Streamlit.'],
+        ['ResRank', '2024', 'Campus restaurant ratings with student, owner and admin roles. React, Express, MySQL, Leaflet.']
+      ],
+      skills: 'Skills', daily: 'Daily at work', used: 'Used in projects', sec: 'Security lab',
+      languages: 'Languages', langs: ['Spanish, native', 'English, B2']
+    },
+    es: {
+      role: 'Desarrolladora full-stack, sistemas ERP',
+      profile: 'Perfil',
+      summary: 'Desarrolladora full-stack con casi cuatro años construyendo un ERP con Laravel y Vue.js. Me enfoco en que los procesos de negocio sean fáciles de seguir: entender cómo funciona realmente un proceso y diseñar pantallas que lo mantengan correcto sin frenar a nadie. Terminando una maestría en ciberseguridad.',
+      experience: 'Experiencia',
+      job: 'Desarrolladora de software', jobDate: 'Feb 2023 – actualidad',
+      jobText: 'Desarrollo funcionalidades en todo el ERP de la empresa, hecho con Laravel y Vue.js, desde la base de datos hasta la interfaz. Trabajo con los equipos que lo usan para entender sus procesos y convertirlos en pantallas claras y confiables.',
+      education: 'Educación',
+      master: 'Maestría en Ciberseguridad', masterDate: 'En curso',
+      masterText: 'Proyecto final: php2shell-lab, un laboratorio reproducible que recrea un ataque php2shell y el movimiento lateral desde una DMZ hacia un dominio Windows, monitoreado con Wazuh.',
+      degree: 'Ingeniera en Ciencias de la Computación', degreeText: 'Proyecto de graduación: Dashboard ShriMP, pronóstico con machine learning de la producción de alimento para camarón.',
+      projects: 'Proyectos destacados',
+      p: [
+        ['DevActivityLog', '2025', 'Aplicación web que convierte registros de actividades freelance en reportes PDF listos para firmar. Vue 3, TypeScript, PrimeVue, pdfmake.'],
+        ['Dashboard ShriMP', '2024', 'Pronóstico con ML de la producción de alimento para camarón a partir de datos climáticos y estacionales, presentado en Streamlit.'],
+        ['ResRank', '2024', 'Calificación de restaurantes del campus con roles de estudiante, dueño y administrador. React, Express, MySQL, Leaflet.']
+      ],
+      skills: 'Habilidades', daily: 'En el día a día', used: 'Usado en proyectos', sec: 'Laboratorio de seguridad',
+      languages: 'Idiomas', langs: ['Español, nativo', 'Inglés, B2']
+    }
+  }[lang];
+  const tags = a => `<ul class="tags">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  document.getElementById('cv').innerHTML = `
+    <header>
+      <div><h1>Noelia Intriago</h1><div class="role">${T.role}</div></div>
+      <ul class="contact">
+        <li><a href="mailto:noeliaale12@gmail.com">noeliaale12@gmail.com</a></li>
+        <li><a href="https://noeliaintriago.github.io">noeliaintriago.github.io</a></li>
+        <li><a href="https://github.com/NoeliaIntriago">github.com/NoeliaIntriago</a></li>
+        <li><a href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/">linkedin.com/in/noelia-intriago-sánchez</a></li>
+        <li>Ecuador</li>
+      </ul>
+    </header>
+    <main>
+      <section><h2>${T.profile}</h2><p>${T.summary}</p></section>
+      <section><h2>${T.experience}</h2>
+        <div class="item"><div class="item-head"><h3>${T.job}</h3><span class="date">${T.jobDate}</span></div>
+          <div class="org">Industrial Pesquera Santa Priscila</div><p>${T.jobText}</p></div>
+      </section>
+      <section><h2>${T.education}</h2>
+        <div class="item"><div class="item-head"><h3>${T.master}</h3><span class="date">${T.masterDate}</span></div>
+          <div class="org">UEES</div><p class="muted">${T.masterText}</p></div>
+        <div class="item"><div class="item-head"><h3>${T.degree}</h3><span class="date">2024</span></div>
+          <div class="org">ESPOL</div><p class="muted">${T.degreeText}</p></div>
+      </section>
+      <section><h2>${T.projects}</h2>
+        ${T.p.map(([n, y, d]) => `<div class="item"><div class="item-head"><h3>${n}</h3><span class="date">${y}</span></div><p class="muted">${d}</p></div>`).join('')}
+      </section>
+    </main>
+    <aside class="side">
+      <section><h2>${T.skills}</h2>
+        <div class="group"><h3>${T.daily}</h3>${tags(['Vue.js', 'Laravel', 'MySQL', 'PostgreSQL'])}</div>
+        <div class="group"><h3>${T.used}</h3>${tags(['TypeScript', 'React', 'Angular', 'Node.js', 'Python', 'Streamlit', 'MongoDB', 'PrimeVue'])}</div>
+        <div class="group"><h3>${T.sec}</h3>${tags(['VirtualBox', 'Bash', 'PowerShell', 'pfSense', 'Wazuh'])}</div>
+      </section>
+      <section><h2>${T.languages}</h2>${tags(T.langs)}</section>
+    </aside>`;
+}
+</script>
+</body>
+</html>

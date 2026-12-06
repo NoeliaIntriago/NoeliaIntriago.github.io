@@ -4,11 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noelia Intriago</title>
-<meta name="description" content="Noelia Intriago, full-stack developer focused on ERP systems with Laravel and Vue.js, finishing a master's in cybersecurity.">
+<meta name="description" content="Full-stack developer focused on ERP systems with Laravel and Vue.js, finishing a master's in cybersecurity.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Link previews (LinkedIn, WhatsApp, X, Slack) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noeliaintriago.github.io/">
+<meta property="og:title" content="Noelia Intriago, full-stack developer">
+<meta property="og:description" content="I build ERP software with Laravel and Vue.js, and I care about making business processes easy to follow.">
+<meta property="og:image" content="https://noeliaintriago.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
 <script>
-  /* Apply the saved theme before paint to avoid a flash */
-  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  /* Apply saved theme and language before paint to avoid a flash */
+  try {
+    const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+    const l = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en');
+    document.documentElement.lang = l;
+  } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,11 +36,15 @@
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="Home">nols</a>
     <div class="nav-links">
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="es" aria-label="Español">ES</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme" data-i18n-aria="nav.theme">
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
       </button>
@@ -34,43 +53,43 @@
 </nav>
 
 <header class="hero">
-
   <div class="hero-body" id="top">
     <div class="hero-text">
       <h1>Noelia Intriago</h1>
-      <p class="lede">Full-stack developer. I build ERP software with Laravel and Vue.js, and I care most about one thing: making business processes easy to follow.</p>
+      <p class="lede" data-i18n="hero.lede">Full-stack developer. I build ERP software with Laravel and Vue.js, and I care most about one thing: making business processes easy to follow.</p>
     </div>
     <div class="hero-side">
-      <p>My favourite part of the job happens before the code: sitting with the people who run a process, finding where it gets confusing, and turning it into screens where the right path is the obvious one.</p>
-      <p>I'm also finishing a master's in cybersecurity, and building an attack lab to turn that theory into practice.</p>
-      <p class="status"><span class="dot" aria-hidden="true"></span>Happily employed, and open to collaborating on ERP projects.</p>
+      <p data-i18n="hero.p1">My favourite part of the job happens before the code: sitting with the people who run a process, finding where it gets confusing, and turning it into screens where the right path is the obvious one.</p>
+      <p data-i18n="hero.p2">I'm also finishing a master's in cybersecurity, and building an attack lab to turn that theory into practice.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Happily employed, and open to collaborating on ERP projects.</span></p>
       <div class="links">
         <a class="btn primary" href="https://github.com/NoeliaIntriago" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" id="cv-link" href="cv/noelia-intriago-cv-en.pdf" download data-i18n="hero.cv">Download CV</a>
       </div>
     </div>
   </div>
 
-  <ol class="route" aria-label="Path so far">
+  <ol class="route" aria-label="Path so far" data-i18n-aria="route.label">
     <li class="stop">
-      <span class="when">Feb 2023</span>
-      <strong>Joined Santa Priscila</strong>
-      <span>Software developer on the company ERP</span>
+      <span class="when" data-i18n="route.1.when">Feb 2023</span>
+      <strong data-i18n="route.1.title">Joined Santa Priscila</strong>
+      <span data-i18n="route.1.text">Software developer on the company ERP</span>
     </li>
     <li class="stop">
       <span class="when">2024</span>
-      <strong>Graduated from ESPOL</strong>
-      <span>Computing Science Engineering</span>
+      <strong data-i18n="route.2.title">Graduated from ESPOL</strong>
+      <span data-i18n="route.2.text">Computing Science Engineering</span>
     </li>
     <li class="stop now">
-      <span class="when">Now</span>
-      <strong>Master's in Cybersecurity</strong>
-      <span>UEES, working on my final project</span>
+      <span class="when" data-i18n="route.3.when">Now</span>
+      <strong data-i18n="route.3.title">Master's in Cybersecurity</strong>
+      <span data-i18n="route.3.text">UEES, working on my final project</span>
     </li>
     <li class="stop next">
-      <span class="when">Next</span>
-      <strong>More ERP collaborations</strong>
-      <span>Processes people can actually follow</span>
+      <span class="when" data-i18n="route.4.when">Next</span>
+      <strong data-i18n="route.4.title">More ERP collaborations</strong>
+      <span data-i18n="route.4.text">Processes people can actually follow</span>
     </li>
   </ol>
 </header>
@@ -79,33 +98,33 @@
   <section class="band" id="work">
     <div class="wrap two">
       <div>
-        <h2>Work</h2>
-        <p class="section-lead">Almost four years on an ERP that runs real business processes every day.</p>
+        <h2 data-i18n="work.title">Work</h2>
+        <p class="section-lead" data-i18n="work.lead">Almost four years on an ERP that runs real business processes every day.</p>
       </div>
       <div class="jobs">
         <article class="job">
           <div class="job-head">
-            <h3>Software developer</h3>
-            <span class="date">Feb 2023 – now</span>
+            <h3 data-i18n="work.job.title">Software developer</h3>
+            <span class="date" data-i18n="work.job.date">Feb 2023 – now</span>
           </div>
           <p class="org">Industrial Pesquera Santa Priscila</p>
-          <p>I develop features across the company's Laravel and Vue.js ERP, from the database to the interface. Much of my work starts as a conversation with the teams who use it: mapping how a process really runs, then shaping the screens so it stays correct without slowing anyone down.</p>
+          <p data-i18n="work.job.text">I develop features across the company's Laravel and Vue.js ERP, from the database to the interface. Much of my work starts as a conversation with the teams who use it: mapping how a process really runs, then shaping the screens so it stays correct without slowing anyone down.</p>
         </article>
         <article class="job">
           <div class="job-head">
-            <h3>Master's in Cybersecurity</h3>
-            <span class="date">In progress</span>
+            <h3 data-i18n="work.master.title">Master's in Cybersecurity</h3>
+            <span class="date" data-i18n="work.master.date">In progress</span>
           </div>
           <p class="org">UEES</p>
-          <p>The coursework gave me the theory. My final project, <a href="#projects">php2shell-lab</a>, is where I'm building the hands-on side by reproducing a real web attack end to end.</p>
+          <p data-i18n-html="work.master.text">The coursework gave me the theory. My final project, <a href="#projects">php2shell-lab</a>, is where I'm building the hands-on side by reproducing a real web attack end to end.</p>
         </article>
         <article class="job">
           <div class="job-head">
-            <h3>Computing Science Engineer</h3>
+            <h3 data-i18n="work.degree.title">Computing Science Engineer</h3>
             <span class="date">2024</span>
           </div>
           <p class="org">ESPOL</p>
-          <p>Graduation project: <a href="#projects">Dashboard ShriMP</a>, a machine-learning forecast for shrimp feed production.</p>
+          <p data-i18n-html="work.degree.text">Graduation project: <a href="#projects">Dashboard ShriMP</a>, a machine-learning forecast for shrimp feed production.</p>
         </article>
       </div>
     </div>
@@ -114,8 +133,8 @@
   <section class="band tint" id="projects">
     <div class="wrap">
       <div class="section-head">
-        <h2>Projects</h2>
-        <p class="section-lead">Things I built to solve my own problems, finish a degree, or learn something properly.</p>
+        <h2 data-i18n="projects.title">Projects</h2>
+        <p class="section-lead" data-i18n="projects.lead">Things I built to solve my own problems, finish a degree, or learn something properly.</p>
       </div>
       <div id="featured"></div>
       <div class="projects" id="project-list"></div>
@@ -125,8 +144,8 @@
   <section class="band" id="skills">
     <div class="wrap two">
       <div>
-        <h2>Skills</h2>
-        <p class="section-lead">Vue.js is where I'm strongest. The rest I've used at work or in my own projects.</p>
+        <h2 data-i18n="skills.title">Skills</h2>
+        <p class="section-lead" data-i18n="skills.lead">Vue.js is where I'm strongest. The rest I've used at work or in my own projects.</p>
       </div>
       <div class="skills" id="skill-list"></div>
     </div>
@@ -136,17 +155,20 @@
 <footer class="contact" id="contact">
   <div class="wrap two">
     <div>
-      <h2>Building an ERP? Let's talk.</h2>
-      <p>I enjoy working out how a process should flow before anyone writes code. If that would help your team, send me a message.</p>
+      <h2 data-i18n="contact.title">Building an ERP? Let's talk.</h2>
+      <p data-i18n="contact.text">I enjoy working out how a process should flow before anyone writes code. If that would help your team, send me a message.</p>
+      <a class="mail" href="mailto:noeliaale12@gmail.com">noeliaale12@gmail.com</a>
     </div>
     <div class="links end">
-      <a class="btn primary" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn primary" href="mailto:noeliaale12@gmail.com" data-i18n="contact.email">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/NoeliaIntriago" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
   <p class="fine wrap">© <span id="year">2026</span> Noelia Intriago, Ecuador</p>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
