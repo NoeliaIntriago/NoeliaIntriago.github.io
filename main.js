@@ -112,19 +112,19 @@
     const num = n => n.toLocaleString(lang);
     const big = C.sizes[C.sizes.length - 1];
     document.getElementById('case-figs').innerHTML = `
-      <div class="fig-big"><span class="was">${dur(C.largest.before)}</span><strong>${dur(C.largest.after)}</strong><span class="lbl">${esc(t['case.fig1'])}</span></div>
+      <div class="fig-big"><span class="was">${dur(C.largest.before)}</span><strong data-to="${C.largest.after}" data-kind="dur">${dur(C.largest.after)}</strong><span class="lbl">${esc(t['case.fig1'])}</span></div>
       <div class="fig-row">
-        <div><strong>${times(big.before, big.after)}</strong><span class="lbl">${esc(t['case.fig2'])}</span></div>
-        <div><span class="was">${num(C.perDoc.before)} s</span> <strong>${num(C.perDoc.after)} s</strong><span class="lbl">${esc(t['case.fig3'])}</span></div>
+        <div><strong data-to="${big.before / big.after}" data-kind="x">${times(big.before, big.after)}</strong><span class="lbl">${esc(t['case.fig2'])}</span></div>
+        <div class="fig-late"><span class="was">${num(C.perDoc.before)} s</span> <strong>${num(C.perDoc.after)} s</strong><span class="lbl">${esc(t['case.fig3'])}</span></div>
       </div>`;
-    document.getElementById('batch-rows').innerHTML = C.sizes.map(r => `
-      <div class="b-row">
+    document.getElementById('batch-rows').innerHTML = C.sizes.map((r, i) => `
+      <div class="b-row" style="--r:${i}">
         <div class="b-label">${esc(r[lang])}</div>
         <div class="b-bars">
           <div class="bar before" style="width:100%"><span>${dur(r.before)}</span></div>
           <div class="bar now" style="width:${Math.max(r.after / r.before * 100, 2).toFixed(1)}%"><span>${dur(r.after)}</span></div>
         </div>
-        <div class="b-x">${times(r.before, r.after)}</div>
+        <div class="b-x" data-to="${r.before / r.after}" data-kind="x">${times(r.before, r.after)}</div>
         <div class="b-n">${esc(t['case.batches'].replace('{n}', r.nBefore))} → ${esc(t['case.batches'].replace('{n}', r.nAfter))}</div>
       </div>`).join('');
     const M = C.map;
@@ -255,6 +255,29 @@
   }));
 
   render(window.I18N[root.lang] ? root.lang : 'en');
+
+  /* ---------- Case figures: count up and grow the bars once, on load ---------- */
+  const caseSection = document.getElementById('case');
+  if (caseSection && document.getElementById('case-figs') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fmt = (kind, v, final) => {
+      const lang = root.lang;
+      if (kind === 'dur') { const s = Math.round(v); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`; }
+      const x = final >= 10 ? Math.round(v) : Math.round(v * 10) / 10;
+      return x.toLocaleString(lang) + '×';
+    };
+    const counters = [...caseSection.querySelectorAll('[data-to]')].map(el => ({ el, to: +el.dataset.to, kind: el.dataset.kind }));
+    const from = c => c.kind === 'x' ? 1 : 0; // times start at "no faster", durations at zero
+    counters.forEach(c => { c.el.textContent = fmt(c.kind, from(c), c.to); });
+    caseSection.classList.add('figs-play');
+    const start = performance.now() + 150, span = 2000, ease = p => 1 - Math.pow(1 - p, 3);
+    const tick = now => {
+      const p = Math.min(Math.max((now - start) / span, 0), 1);
+      counters.forEach(c => { if (c.el.isConnected) c.el.textContent = fmt(c.kind, from(c) + (c.to - from(c)) * ease(p), c.to); });
+      if (p < 1) requestAnimationFrame(tick);
+      else setTimeout(() => caseSection.classList.remove('figs-play'), 800); // a language switch later won't replay it
+    };
+    requestAnimationFrame(tick);
+  }
 
   /* ---------- Case map: play its build-up once, when it scrolls into view ---------- */
   const caseMap = document.getElementById('case-map');

@@ -273,6 +273,14 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 .batch-legend .k.now { margin-left: 12px; }
 .k.before, .bar.before { background: light-dark(#dccbe2, #4a3354); }
 .k.now, .bar.now { background: var(--hero-rose); }
+/* On load: bars grow (old time first, then the new one), counters run in main.js,
+   and the per-document figure arrives last */
+.figs-play .bar { animation: m-grow 1.1s cubic-bezier(.2, .7, .2, 1) calc(150ms + var(--r) * 110ms) both; }
+.figs-play .bar.now { animation-delay: calc(.7s + var(--r) * 110ms); }
+.figs-play .bar span { animation: m-fade .3s ease-out calc(1.5s + var(--r) * 110ms) both; }
+.figs-play .fig-late { animation: m-fade .5s ease-out 2.2s both; }
+@keyframes m-grow { from { width: 0; } }
+.fig-big strong, .fig-row strong, .b-x { font-variant-numeric: tabular-nums; }
 .b-row { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 3.2em; grid-template-areas: "l bars x" "n bars x"; gap: 2px 16px; align-items: center; padding-block: 14px; border-top: 1px solid var(--hero-line); }
 .b-row:first-child { border-top: 0; }
 .b-label { grid-area: l; font-weight: 500; font-size: 15px; }
