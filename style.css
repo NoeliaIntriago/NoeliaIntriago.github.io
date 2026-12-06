@@ -169,13 +169,23 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 .shot { margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 4px; background: var(--tint); border-bottom: 1px solid var(--edge); padding: 20px 20px 0; }
 .shot-bar { display: flex; gap: 6px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--edge); border-bottom: 0; border-radius: 10px 10px 0 0; }
 .shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--edge); }
-.shot img { display: block; width: 100%; aspect-ratio: 13 / 8; object-fit: cover; object-position: top left; border: 1px solid var(--edge); border-top: 0; border-bottom: 0; }
+.shot .shot-main { display: block; width: 100%; aspect-ratio: 13 / 8; object-fit: cover; object-position: top left; border: 1px solid var(--edge); border-top: 0; border-bottom: 0; }
+
+/* Dark app screenshots are shown whole, on the app's own ground */
+.shot.dark .shot-main { object-fit: contain; object-position: center; background: #0e1117; }
+.thumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 0 16px; }
+.thumb { width: 68px; height: 40px; padding: 0; border-radius: 6px; overflow: hidden; border: 2px solid transparent; background: #0e1117; cursor: pointer; opacity: .65; transition: opacity .15s, border-color .15s; }
+.thumb:hover { opacity: 1; }
+.thumb[aria-pressed=true] { border-color: var(--rose); opacity: 1; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-label { font: 13px var(--mono); color: var(--muted); margin-left: 4px; }
+.note { font: 13px var(--mono); color: var(--muted); }
 
 /* Wide card: text left, screenshot bleeding off the right edge */
 .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(24px, 3vw, 40px); }
 .wide .shot { order: 2; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; padding: clamp(24px, 3vw, 40px) 0 0 clamp(24px, 3vw, 40px); border-bottom: 0; border-left: 1px solid var(--edge); display: flex; flex-direction: column; }
 .wide .shot-bar { border-right: 0; border-radius: 10px 0 0 0; }
-.wide .shot img { flex: 1; min-height: 300px; aspect-ratio: auto; border-right: 0; }
+.wide .shot .shot-main { flex: 1; min-height: 300px; aspect-ratio: auto; border-right: 0; }
 
 /* Skills */
 .skills { display: grid; }
@@ -206,7 +216,8 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
   .card.wide { display: flex; }
   .wide .shot { order: 0; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 4px; padding: 20px 20px 0; border-left: 0; border-bottom: 1px solid var(--edge); }
   .wide .shot-bar { border-right: 1px solid var(--edge); border-radius: 10px 10px 0 0; }
-  .wide .shot img { aspect-ratio: 13 / 8; min-height: 0; border-right: 1px solid var(--edge); }
+  .wide .shot .shot-main { aspect-ratio: 13 / 8; min-height: 0; border-right: 1px solid var(--edge); }
+  .wide .shot.dark .shot-main { aspect-ratio: 2 / 1; }
 }
 @media (max-width: 760px) {
   .two { grid-template-columns: minmax(0, 1fr); }

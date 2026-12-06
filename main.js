@@ -83,13 +83,20 @@
 
     const card = p => {
       const l = p[lang];
-      const shot = p.shot ? `
-        <figure class="shot">
+      const shots = p.shots || [];
+      const alt = sh => t['projects.shotAlt'].replace('{name}', p.name).replace('{caption}', sh[lang]);
+      const shot = shots.length ? `
+        <figure class="shot${p.dark ? ' dark' : ''}">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img src="${esc(p.shot)}" alt="${esc(t['projects.shotAlt'].replace('{name}', p.name))}" loading="lazy">
+          <img class="shot-main" src="${esc(shots[0].src)}" alt="${esc(alt(shots[0]))}" loading="lazy">
+          ${shots.length > 1 ? `
+          <figcaption class="thumbs">
+            ${shots.map((sh, i) => `<button type="button" class="thumb" aria-pressed="${i === 0}" data-src="${esc(sh.src)}" data-alt="${esc(alt(sh))}" aria-label="${esc(sh[lang])}" title="${esc(sh[lang])}"><img src="${esc(sh.src)}" alt="" loading="lazy"></button>`).join('')}
+            <span class="thumb-label">${esc(shots[0][lang])}</span>
+          </figcaption>` : ''}
         </figure>` : '';
       return `
-      <article class="card${p.shot ? ' wide' : ''}">
+      <article class="card${shots.length ? ' wide' : ''}">
         ${shot}
         <div class="c-body">
           <div class="c-head">
@@ -102,6 +109,7 @@
           <p class="tagline">${esc(l.tagline)}</p>
           <p class="desc">${esc(l.text)}</p>
           ${hlList(l.highlights)}
+          ${p.dark && !p.demo ? `<p class="note">${esc(t['projects.offline'])}</p>` : ''}
           <div class="c-foot">
             ${tagList(p.tags)}
             <div class="c-links">${link(p.demo, t['projects.demo'], true)}${link(p.thesis, t['projects.thesis'], !p.demo)}${link(p.repo, t['projects.code'], !p.demo && !p.thesis)}</div>
@@ -110,7 +118,7 @@
       </article>`;
     };
     /* Projects with a screenshot get a full-width card; the rest share a row */
-    const wide = window.PROJECTS.filter(p => p.shot), rest = window.PROJECTS.filter(p => !p.shot);
+    const wide = window.PROJECTS.filter(p => p.shots), rest = window.PROJECTS.filter(p => !p.shots);
     const list = document.getElementById('project-list');
     list.className = 'projects' + (rest.length % 3 === 0 ? ' three' : '');
     list.innerHTML = wide.map(card).join('') + rest.map(card).join('');
@@ -124,6 +132,17 @@
       </div>`;
     }).join('');
   };
+
+  /* ---------- Screenshot galleries: thumbnails swap the main image ---------- */
+  document.getElementById('project-list').addEventListener('click', e => {
+    const b = e.target.closest('.thumb');
+    if (!b) return;
+    const fig = b.closest('.shot'), main = fig.querySelector('.shot-main');
+    main.src = b.dataset.src;
+    main.alt = b.dataset.alt;
+    fig.querySelectorAll('.thumb').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    fig.querySelector('.thumb-label').textContent = b.getAttribute('aria-label');
+  });
 
   /* ---------- Language toggle ---------- */
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {

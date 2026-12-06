@@ -43,7 +43,8 @@ window.I18N = {
     'projects.demo': 'Live demo',
     'projects.code': 'Code',
     'projects.thesis': 'Thesis',
-    'projects.shotAlt': 'Screenshot of {name}',
+    'projects.shotAlt': 'Screenshot of {name}: {caption}',
+    'projects.offline': 'Demo offline: its hosted database is no longer running',
     'skills.title': 'Skills',
     'skills.lead': "Vue.js is where I'm strongest. The rest I've used at work or in my own projects.",
     'contact.title': "Building an ERP? Let's talk.",
@@ -92,7 +93,8 @@ window.I18N = {
     'projects.demo': 'Ver demo',
     'projects.code': 'Código',
     'projects.thesis': 'Tesis',
-    'projects.shotAlt': 'Captura de {name}',
+    'projects.shotAlt': 'Captura de {name}: {caption}',
+    'projects.offline': 'Demo fuera de línea: su base de datos en la nube ya no está activa',
     'skills.title': 'Habilidades',
     'skills.lead': 'Vue.js es mi punto más fuerte. El resto lo he usado en el trabajo o en mis propios proyectos.',
     'contact.title': '¿Construyes un ERP? Conversemos.',
@@ -135,7 +137,7 @@ window.PROJECTS = [
   {
     name: 'DevActivityLog', year: '2025', statusClass: 'live',
     img: 'assets/devactivitylog.png',
-    shot: 'assets/devactivitylog-shot.jpg',
+    shots: [{ src: 'assets/devactivitylog-shot.jpg', en: 'Logging activities for a period', es: 'Registro de actividades de un período' }],
     tags: ['Vue 3', 'TypeScript', 'PrimeVue', 'pdfmake'],
     demo: 'https://dev-activity-log.vercel.app',
     repo: 'https://github.com/NoeliaIntriago/dev-activity-log',
@@ -155,6 +157,13 @@ window.PROJECTS = [
   {
     name: 'Dashboard ShriMP', year: '2024',
     img: 'assets/shrimp.png',
+    dark: true, // the app has a dark UI: show screenshots whole on a dark ground
+    shots: [
+      { src: 'assets/shrimp-dashboard.jpg', en: 'Sales dashboard', es: 'Dashboard de ventas' },
+      { src: 'assets/shrimp-prediction.jpg', en: 'Four-week forecast', es: 'Pronóstico a cuatro semanas' },
+      { src: 'assets/shrimp-clients.jpg', en: 'Sales by client', es: 'Ventas por cliente' },
+      { src: 'assets/shrimp-products.jpg', en: 'Sales by product', es: 'Ventas por producto' }
+    ],
     tags: ['Python', 'Machine learning', 'Streamlit', 'MySQL'],
     thesis: null, // add the thesis URL here when the repository is back online
     repo: 'https://github.com/NoeliaIntriago/Dashboard-ShriMP',
