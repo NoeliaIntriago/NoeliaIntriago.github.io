@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts payable case study</title>
+<meta name="description" content="Full-stack developer focused on ERP systems with Laravel and Vue.js, finishing a master's in cybersecurity.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<!-- Link previews (LinkedIn, WhatsApp, X, Slack) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noeliaintriago.github.io/case/accounts-payable.html">
+<meta property="og:title" content="Accounts payable: from 44 minutes to under 3">
+<meta property="og:description" content="A case study by Noelia Intriago: approving supplier invoices across two databases, about 15 times faster on large batches.">
+<meta property="og:image" content="https://noeliaintriago.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+  /* Apply saved theme and language before paint to avoid a flash */
+  try {
+    const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+    const l = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en');
+    document.documentElement.lang = l;
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="case-page">
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="../" aria-label="Home">nols</a>
+    <div class="nav-links">
+      <a class="back" href="../" data-i18n="case.back">Back to portfolio</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="es" aria-label="Español">ES</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme" data-i18n-aria="nav.theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="band case" id="case" data-page-title="case.pageTitle">
+    <div class="wrap">
+      <div class="case-head">
+        <h2 data-i18n="case.title">Accounts payable: from 44 minutes to under 3</h2>
+        <p class="section-lead" data-i18n="case.lead"></p>
+      </div>
+
+      <div class="case-top">
+        <div class="case-figs" id="case-figs"></div>
+        <div class="batch">
+          <h3 data-i18n="case.chartTitle">The bigger the batch, the bigger the gain</h3>
+          <div class="batch-legend"><span class="k before"></span><span data-i18n="case.before">Before</span><span class="k now"></span><span data-i18n="case.now">Now</span></div>
+          <div id="batch-rows"></div>
+          <p class="batch-note" data-i18n="case.chartNote"></p>
+        </div>
+      </div>
+
+      <div class="case-block">
+        <div class="case-intro">
+          <h3 data-i18n="case.problemTitle">The problem</h3>
+          <p data-i18n="case.problem"></p>
+        </div>
+        <h3 class="block-title" data-i18n="case.mapTitle">What a document record connects</h3>
+        <div class="map" id="case-map"></div>
+      </div>
+
+      <div class="case-block">
+        <h3 class="block-title" data-i18n="case.seqTitle">Approval, step by step</h3>
+        <div class="seq" id="case-seq"></div>
+      </div>
+
+      <div class="case-block">
+        <h3 class="block-title" data-i18n="case.decisionsTitle">Design decisions and trade-offs</h3>
+        <ol class="decisions" id="case-decisions"></ol>
+      </div>
+
+      <div class="case-cols">
+        <div>
+          <h3 data-i18n="case.changedTitle">What we changed</h3>
+          <ul class="hl" id="case-changed"></ul>
+        </div>
+        <div>
+          <h3 data-i18n="case.roleTitle">My part</h3>
+          <p data-i18n="case.role"></p>
+        </div>
+        <div>
+          <h3 data-i18n="case.nextTitle">Still improving</h3>
+          <ul class="hl" id="case-next"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="contact.title">Building an ERP? Let's talk.</h2>
+      <p data-i18n="contact.text">I enjoy working out how a process should flow before anyone writes code. If that would help your team, send me a message.</p>
+      <a class="mail" href="mailto:noeliaale12@gmail.com">noeliaale12@gmail.com</a>
+    </div>
+    <div class="links end">
+      <a class="btn primary" href="mailto:noeliaale12@gmail.com" data-i18n="contact.email">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/NoeliaIntriago" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <p class="fine wrap">© <span id="year">2026</span> Noelia Intriago, Ecuador</p>
+</footer>
+
+<script src="../i18n.js"></script>
+<script src="../main.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ Personal portfolio of Noelia Intriago, live at https://noeliaintriago.github.io.
 - `main.js`: rendering, language and theme toggles, sticky nav
 - `style.css`: styles, light and dark themes
 - `assets/`: project icons, screenshots and the link-preview image (`og.png`)
+- `case/accounts-payable.html`: the accounts payable case study (text and data in `i18n.js`, under `case.*` and `CASE`)
 - `cv/`: CV source (`cv.html`) and the generated PDFs
 
 ## Run locally

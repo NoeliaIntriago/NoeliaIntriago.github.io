@@ -21,7 +21,7 @@
       navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['work', 'case', 'projects', 'skills', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
+  ['work', 'projects', 'education', 'skills', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
 
   /* ---------- Helpers ---------- */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -55,17 +55,20 @@
   const render = lang => {
     const t = window.I18N[lang];
     root.lang = lang;
-    document.title = t['meta.title'];
+    const isCase = document.body.classList.contains('case-page');
+    document.title = isCase ? t['case.pageTitle'] : t['meta.title'];
     document.querySelector('meta[name=description]').setAttribute('content', t['meta.description']);
 
     document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (typeof v === 'string') el.textContent = v; });
     document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = t[el.dataset.i18nHtml]; if (v) el.innerHTML = v; }); // trusted strings from i18n.js
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = t[el.dataset.i18nAria]; if (v) el.setAttribute('aria-label', v); });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    document.getElementById('cv-link').setAttribute('href', `cv/noelia-intriago-cv-${lang}.pdf`);
+    const cv = document.getElementById('cv-link');
+    if (cv) cv.setAttribute('href', `cv/noelia-intriago-cv-${lang}.pdf`);
 
 
-    /* ---------- Case study ---------- */
+    /* ---------- Case study (its own page) ---------- */
+    if (document.getElementById('case-figs')) {
     const C = window.CASE;
     const dur = sec => sec < 60 ? `${sec} s` : `${Math.floor(sec / 60)} min${sec % 60 ? ` ${sec % 60} s` : ''}`;
     const times = (a, b) => { const x = a / b; return (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString(lang) + '×'; };
@@ -109,7 +112,10 @@
     document.getElementById('case-decisions').innerHTML = C.decisions.map(d => `<li><strong>${esc(d[lang][0])}</strong><p>${esc(d[lang][1])}</p></li>`).join('');
     document.getElementById('case-changed').innerHTML = t['case.changed'].map(x => `<li>${esc(x)}</li>`).join('');
     document.getElementById('case-next').innerHTML = t['case.next'].map(x => `<li>${esc(x)}</li>`).join('');
+    }
 
+    /* ---------- Projects (home page) ---------- */
+    if (document.getElementById('featured')) {
     const f = window.FEATURED, fl = f[lang];
     document.getElementById('featured').innerHTML = `
       <article class="feature">
@@ -127,7 +133,7 @@
 
     const link = (href, label, main) => href ? `<a class="${main ? 'main' : ''}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>` : '';
 
-    const card = p => {
+    const card = (p, solo) => {
       const l = p[lang];
       const shots = p.shots || [];
       const alt = sh => t['projects.shotAlt'].replace('{name}', p.name).replace('{caption}', sh[lang]);
@@ -142,9 +148,10 @@
           </figcaption>` : ''}
         </figure>` : '';
       return `
-      <article class="card${shots.length ? ' wide' : ''}">
+      <article class="card${shots.length ? ' wide' : ''}${solo ? ' solo' : ''}">
         ${shot}
         <div class="c-body">
+          ${solo ? '<div class="solo-a">' : ''}
           <div class="c-head">
             <div class="icon${p.img ? '' : ' drawn'}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : drawn[p.draw]}</div>
             <div>
@@ -154,22 +161,30 @@
           </div>
           <p class="tagline">${esc(l.tagline)}</p>
           <p class="desc">${esc(l.text)}</p>
+          ${solo ? '</div><div class="solo-b">' : ''}
           ${hlList(l.highlights)}
           ${p.dark && !p.demo ? `<p class="note">${esc(t['projects.offline'])}</p>` : ''}
           <div class="c-foot">
             ${tagList(p.tags)}
             <div class="c-links">${link(p.demo, t['projects.demo'], true)}${link(p.thesis, t['projects.thesis'], !p.demo)}${link(p.repo, t['projects.code'], !p.demo && !p.thesis)}</div>
           </div>
+          ${solo ? '</div>' : ''}
         </div>
       </article>`;
     };
-    /* Projects with a screenshot get a full-width card; the rest share a row */
-    const wide = window.PROJECTS.filter(p => p.shots), rest = window.PROJECTS.filter(p => !p.shots);
-    const list = document.getElementById('project-list');
-    list.className = 'projects' + (rest.length % 3 === 0 ? ' three' : '');
-    list.innerHTML = wide.map(card).join('') + rest.map(card).join('');
+    /* Per group: projects with screenshots get a full-width card; the rest share a row
+       (a lone one is laid out wide too) */
+    ['personal', 'academic'].forEach(g => {
+      const ps = window.PROJECTS.filter(p => p.group === g);
+      const wide = ps.filter(p => p.shots), rest = ps.filter(p => !p.shots);
+      const list = document.getElementById('projects-' + g);
+      list.className = 'projects' + (rest.length % 3 === 0 && rest.length ? ' three' : '');
+      list.innerHTML = wide.map(p => card(p)).join('') + rest.map(p => card(p, rest.length === 1)).join('');
+    });
+    }
 
-    document.getElementById('skill-list').innerHTML = window.SKILLS.map(s => {
+    const skillList = document.getElementById('skill-list');
+    if (skillList) skillList.innerHTML = window.SKILLS.map(s => {
       const l = s[lang];
       return `
       <div class="skill-row">
@@ -180,7 +195,7 @@
   };
 
   /* ---------- Screenshot galleries: thumbnails swap the main image ---------- */
-  document.getElementById('project-list').addEventListener('click', e => {
+  document.addEventListener('click', e => {
     const b = e.target.closest('.thumb');
     if (!b) return;
     const fig = b.closest('.shot'), main = fig.querySelector('.shot-main');

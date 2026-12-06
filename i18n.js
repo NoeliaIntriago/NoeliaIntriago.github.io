@@ -37,7 +37,20 @@ window.I18N = {
     'work.master.text': 'The coursework gave me the theory. My final project, <a href="#projects">php2shell-lab</a>, is where I\'m building the hands-on side by reproducing a real web attack end to end.',
     'work.degree.title': 'Computing Science Engineer',
     'work.degree.text': 'Graduation project: <a href="#projects">Dashboard ShriMP</a>, a machine-learning forecast for shrimp feed production.',
-    'nav.case': 'Case study',
+    'nav.education': 'Education',
+    'work.free.title': 'Freelance developer',
+    'work.free.date': 'Alongside my job',
+    'work.free.org': 'Independent projects',
+    'work.free.text': 'Freelance software development alongside my main job. I built <a href="#projects">DevActivityLog</a> to log those hours and deliver the activity report in a standard format.',
+    'edu.title': 'Education',
+    'edu.lead': 'Both degrees end in a project I built from scratch.',
+    'projects.personal': 'Personal',
+    'projects.academic': 'Academic',
+    'case.teaserKind': 'Case study',
+    'case.teaserLead': 'How we approve supplier invoices across two databases, and made the sync to the legacy accounting system about 15 times faster on large batches.',
+    'case.readMore': 'Read the full case study →',
+    'case.back': '← Back to portfolio',
+    'case.pageTitle': 'Accounts payable case study',
     'case.title': 'Accounts payable: from 44 minutes to under 3',
     'case.lead': "Approving invoices in our ERP also writes them into the company's legacy system. My team and I made that step around 15 times faster on large batches, without changing how the accounts payable team works.",
     'case.fig1': 'largest batch, about 97 documents',
@@ -116,7 +129,20 @@ window.I18N = {
     'work.master.text': 'Las materias me dieron la teoría. Mi proyecto final, <a href="#projects">php2shell-lab</a>, es donde construyo la parte práctica, reproduciendo un ataque web real de principio a fin.',
     'work.degree.title': 'Ingeniera en Ciencias de la Computación',
     'work.degree.text': 'Proyecto de graduación: <a href="#projects">Dashboard ShriMP</a>, un pronóstico con machine learning de la producción de alimento para camarón.',
-    'nav.case': 'Caso',
+    'nav.education': 'Educación',
+    'work.free.title': 'Desarrolladora freelance',
+    'work.free.date': 'En paralelo',
+    'work.free.org': 'Proyectos independientes',
+    'work.free.text': 'Desarrollo de software freelance en paralelo a mi trabajo principal. Construí <a href="#projects">DevActivityLog</a> para registrar esas horas y entregar el reporte de actividades en un formato estándar.',
+    'edu.title': 'Educación',
+    'edu.lead': 'Ambas terminan en un proyecto que construí desde cero.',
+    'projects.personal': 'Personales',
+    'projects.academic': 'Académicos',
+    'case.teaserKind': 'Caso de estudio',
+    'case.teaserLead': 'Cómo aprobamos facturas de proveedor entre dos bases de datos, y logramos que la sincronización con el sistema contable legacy sea unas 15 veces más rápida en lotes grandes.',
+    'case.readMore': 'Leer el caso completo →',
+    'case.back': '← Volver al portafolio',
+    'case.pageTitle': 'Caso de estudio: Cuentas por Pagar',
     'case.title': 'Cuentas por Pagar: de 44 minutos a menos de 3',
     'case.lead': 'Aprobar facturas en nuestro ERP también las registra en el sistema legacy de la empresa. Con mi equipo logramos que ese paso sea unas 15 veces más rápido en lotes grandes, sin cambiar la forma de trabajar del equipo de Cuentas por Pagar.',
     'case.fig1': 'el lote más grande, unos 97 documentos',
@@ -193,7 +219,7 @@ window.FEATURED = {
 
 window.PROJECTS = [
   {
-    name: 'DevActivityLog', year: '2025', statusClass: 'live',
+    name: 'DevActivityLog', year: '2025', statusClass: 'live', group: 'personal',
     img: 'assets/devactivitylog.png',
     shots: [{ src: 'assets/devactivitylog-shot.jpg', en: 'Logging activities for a period', es: 'Registro de actividades de un período' }],
     tags: ['Vue 3', 'TypeScript', 'PrimeVue', 'pdfmake'],
@@ -213,7 +239,7 @@ window.PROJECTS = [
     }
   },
   {
-    name: 'Dashboard ShriMP', year: '2024',
+    name: 'Dashboard ShriMP', year: '2024', group: 'academic',
     img: 'assets/shrimp.png',
     dark: true, // the app has a dark UI: show screenshots whole on a dark ground
     shots: [
@@ -239,7 +265,7 @@ window.PROJECTS = [
     }
   },
   {
-    name: 'ResRank', year: '2024',
+    name: 'ResRank', year: '2024', group: 'academic',
     img: 'assets/resrank.png',
     tags: ['React', 'Express', 'Node.js', 'MySQL'],
     repo: 'https://github.com/NoeliaIntriago/ResRank',
@@ -257,7 +283,7 @@ window.PROJECTS = [
     }
   },
   {
-    name: 'CookHub', year: '2025', statusClass: 'wip',
+    name: 'CookHub', year: '2025', statusClass: 'wip', group: 'personal',
     draw: 'recipe',
     tags: ['Angular', 'TypeScript'],
     repo: 'https://github.com/NoeliaIntriago/CookHub',

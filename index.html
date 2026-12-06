@@ -37,8 +37,8 @@
     <a class="logo" href="#top" aria-label="Home">nols</a>
     <div class="nav-links">
       <a href="#work" data-i18n="nav.work">Work</a>
-      <a href="#case" data-i18n="nav.case">Case study</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#education" data-i18n="nav.education">Education</a>
       <a href="#skills" data-i18n="nav.skills">Skills</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
       <div class="lang" role="group" aria-label="Language">
@@ -113,75 +113,23 @@
         </article>
         <article class="job">
           <div class="job-head">
-            <h3 data-i18n="work.master.title">Master's in Cybersecurity</h3>
-            <span class="date" data-i18n="work.master.date">In progress</span>
+            <h3 data-i18n="work.free.title">Freelance developer</h3>
+            <span class="date" data-i18n="work.free.date">Alongside my job</span>
           </div>
-          <p class="org">UEES</p>
-          <p data-i18n-html="work.master.text">The coursework gave me the theory. My final project, <a href="#projects">php2shell-lab</a>, is where I'm building the hands-on side by reproducing a real web attack end to end.</p>
-        </article>
-        <article class="job">
-          <div class="job-head">
-            <h3 data-i18n="work.degree.title">Computing Science Engineer</h3>
-            <span class="date">2024</span>
-          </div>
-          <p class="org">ESPOL</p>
-          <p data-i18n-html="work.degree.text">Graduation project: <a href="#projects">Dashboard ShriMP</a>, a machine-learning forecast for shrimp feed production.</p>
+          <p class="org" data-i18n="work.free.org">Independent projects</p>
+          <p data-i18n-html="work.free.text">Software development for my own clients. I built <a href="#projects">DevActivityLog</a> to document those hours in the standard format they ask for.</p>
         </article>
       </div>
     </div>
-  </section>
-
-  <section class="band case" id="case">
-    <div class="wrap">
-      <div class="case-head">
-        <h2 data-i18n="case.title">Accounts payable: from 44 minutes to under 3</h2>
-        <p class="section-lead" data-i18n="case.lead"></p>
+    <a class="wrap teaser" href="case/accounts-payable.html">
+      <div class="t-text">
+        <span class="t-kind" data-i18n="case.teaserKind">Case study</span>
+        <h3 data-i18n="case.title">Accounts payable: from 44 minutes to under 3</h3>
+        <p data-i18n="case.teaserLead">How we approve supplier invoices across two databases, and made the sync to the legacy accounting system about 15 times faster on large batches.</p>
+        <span class="t-more" data-i18n="case.readMore">Read the full case study</span>
       </div>
-
-      <div class="case-top">
-        <div class="case-figs" id="case-figs"></div>
-        <div class="batch">
-          <h3 data-i18n="case.chartTitle">The bigger the batch, the bigger the gain</h3>
-          <div class="batch-legend"><span class="k before"></span><span data-i18n="case.before">Before</span><span class="k now"></span><span data-i18n="case.now">Now</span></div>
-          <div id="batch-rows"></div>
-          <p class="batch-note" data-i18n="case.chartNote"></p>
-        </div>
-      </div>
-
-      <div class="case-block">
-        <div class="case-intro">
-          <h3 data-i18n="case.problemTitle">The problem</h3>
-          <p data-i18n="case.problem"></p>
-        </div>
-        <h3 class="block-title" data-i18n="case.mapTitle">What a document record connects</h3>
-        <div class="map" id="case-map"></div>
-      </div>
-
-      <div class="case-block">
-        <h3 class="block-title" data-i18n="case.seqTitle">Approval, step by step</h3>
-        <div class="seq" id="case-seq"></div>
-      </div>
-
-      <div class="case-block">
-        <h3 class="block-title" data-i18n="case.decisionsTitle">Design decisions and trade-offs</h3>
-        <ol class="decisions" id="case-decisions"></ol>
-      </div>
-
-      <div class="case-cols">
-        <div>
-          <h3 data-i18n="case.changedTitle">What we changed</h3>
-          <ul class="hl" id="case-changed"></ul>
-        </div>
-        <div>
-          <h3 data-i18n="case.roleTitle">My part</h3>
-          <p data-i18n="case.role"></p>
-        </div>
-        <div>
-          <h3 data-i18n="case.nextTitle">Still improving</h3>
-          <ul class="hl" id="case-next"></ul>
-        </div>
-      </div>
-    </div>
+      <div class="t-fig" aria-hidden="true"><span class="was">44 min</span><strong>2 min 42 s</strong></div>
+    </a>
   </section>
 
   <section class="band tint" id="projects">
@@ -190,12 +138,42 @@
         <h2 data-i18n="projects.title">Projects</h2>
         <p class="section-lead" data-i18n="projects.lead">Things I built to solve my own problems, finish a degree, or learn something properly.</p>
       </div>
+      <h3 class="group-title" data-i18n="projects.personal">Personal</h3>
+      <div class="projects" id="projects-personal"></div>
+      <h3 class="group-title" data-i18n="projects.academic">Academic</h3>
       <div id="featured"></div>
-      <div class="projects" id="project-list"></div>
+      <div class="projects" id="projects-academic"></div>
     </div>
   </section>
 
-  <section class="band" id="skills">
+  <section class="band" id="education">
+    <div class="wrap two">
+      <div>
+        <h2 data-i18n="edu.title">Education</h2>
+        <p class="section-lead" data-i18n="edu.lead">Both degrees ended in a project I built from scratch.</p>
+      </div>
+      <div class="jobs">
+        <article class="job">
+          <div class="job-head">
+            <h3 data-i18n="work.master.title">Master's in Cybersecurity</h3>
+            <span class="date" data-i18n="work.master.date">In progress</span>
+          </div>
+          <p class="org">UEES</p>
+          <p data-i18n-html="work.master.text"></p>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3 data-i18n="work.degree.title">Computing Science Engineer</h3>
+            <span class="date">2024</span>
+          </div>
+          <p class="org">ESPOL</p>
+          <p data-i18n-html="work.degree.text"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="skills">
     <div class="wrap two">
       <div>
         <h2 data-i18n="skills.title">Skills</h2>
