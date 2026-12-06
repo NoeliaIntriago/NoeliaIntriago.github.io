@@ -91,7 +91,7 @@
         <div class="b-n">${esc(t['case.batches'].replace('{n}', r.nBefore))} → ${esc(t['case.batches'].replace('{n}', r.nAfter))}</div>
       </div>`).join('');
     const M = C.map;
-    const items = arr => arr.map(x => `<li>${esc(x)}</li>`).join('');
+    const items = arr => arr.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('');
     document.getElementById('case-map').innerHTML = `
       <div class="m-col m-origins"><span class="m-label">${esc(t['case.mapOrigins'])}</span><ul>${items(M.origins[lang])}</ul></div>
       <div class="m-core"><span class="m-states">${esc(t['case.mapStates'])}</span><strong>${esc(t['case.mapCenter'])}</strong><p>${esc(t['case.mapCenterText'])}</p></div>
@@ -212,5 +212,44 @@
   }));
 
   render(window.I18N[root.lang] ? root.lang : 'en');
+
+  /* ---------- Case map: play its build-up once, when it scrolls into view ---------- */
+  const caseMap = document.getElementById('case-map');
+  if (caseMap && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    caseMap.classList.add('anim');
+    const mapObserver = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      mapObserver.disconnect();
+      caseMap.classList.add('in');
+      setTimeout(() => caseMap.classList.add('done'), 2900); // later re-renders (language switch) don't replay it
+    }, { threshold: .35 });
+    mapObserver.observe(caseMap);
+  }
+
+  /* ---------- Route: type "Now" when the travelling document arrives ---------- */
+  const nowLabel = document.querySelector('.stop.now .when');
+  const animated = nowLabel && matchMedia('(min-width: 601px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (animated) {
+    const full = nowLabel.textContent;
+    nowLabel.textContent = '';
+    const type = () => {
+      const text = nowLabel.textContent || full; // the language may have changed meanwhile
+      let i = 0, shown = '';
+      nowLabel.textContent = '';
+      nowLabel.classList.add('typing');
+      const tick = () => {
+        if (nowLabel.textContent !== shown) return; // the language changed mid-way: keep its text
+        shown = text.slice(0, ++i);
+        nowLabel.textContent = shown;
+        if (i < text.length) setTimeout(tick, 130);
+      };
+      tick();
+    };
+    const travel = document.getAnimations().find(a => a.animationName === 'travel');
+    if (travel) travel.finished.then(type, type);
+    else setTimeout(type, 3600);
+  } else if (nowLabel) {
+    nowLabel.classList.add('typing');
+  }
   document.getElementById('year').textContent = new Date().getFullYear();
 }
