@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noelia Intriago</title>
+<meta name="description" content="Noelia Intriago: full-stack developer building ERP software with Laravel and Vue.js, finishing a master's in cybersecurity.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  /* Apply the saved theme before paint to avoid a flash */
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav">
+    <a class="logo" href="#top" aria-label="Home">nols</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="hero-body" id="top">
+    <div class="hero-text">
+      <h1>Noelia Intriago</h1>
+      <p class="lede">Full-stack developer building ERP software with Laravel and Vue.js, and finishing a master's in cybersecurity.</p>
+    </div>
+    <div class="hero-side">
+      <p>I like the conversation that happens before the code: how a process really works, where people get stuck, and how a screen can guide them through it correctly. I'd like to bring that to more ERP projects.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Not looking for a new job, but open to ERP collaborations.</p>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/NoeliaIntriago" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <ol class="route" aria-label="Path so far">
+    <li class="stop">
+      <span class="when">Feb 2023</span>
+      <strong>Software developer</strong>
+      <span>Industrial Pesquera Santa Priscila</span>
+    </li>
+    <li class="stop">
+      <span class="when">2024</span>
+      <strong>Computing Science Engineer</strong>
+      <span>ESPOL</span>
+    </li>
+    <li class="stop now">
+      <span class="when">Now</span>
+      <strong>Master's in Cybersecurity</strong>
+      <span>UEES, final project in progress</span>
+    </li>
+    <li class="stop next">
+      <span class="when">Next</span>
+      <strong>More ERP projects</strong>
+      <span>Processes people can actually follow</span>
+    </li>
+  </ol>
+</header>
+
+<main>
+  <section class="band" id="work">
+    <div class="wrap two">
+      <div>
+        <h2>Work</h2>
+        <p class="section-lead">Ecuador-based, working in production on an ERP that runs real business processes every day.</p>
+      </div>
+      <div class="jobs">
+        <article class="job">
+          <div class="job-head">
+            <h3>Software developer</h3>
+            <span class="date">Feb 2023 to now</span>
+          </div>
+          <p class="org">Industrial Pesquera Santa Priscila</p>
+          <p>Part of the team developing the company's ERP with Laravel and Vue.js. I work across the stack, and I most enjoy finding user-friendly ways to handle a process properly: fewer steps, clearer states, and screens that make the right path the easy one.</p>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Master's in Cybersecurity</h3>
+            <span class="date">Finishing</span>
+          </div>
+          <p class="org">UEES</p>
+          <p>Strong on theory; my final project is where I'm turning it into hands-on practice, with a full attack lab built from scratch.</p>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Computing Science Engineer</h3>
+            <span class="date">2024</span>
+          </div>
+          <p class="org">ESPOL</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projects" id="project-list"></div>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap two">
+      <div>
+        <h2>Skills</h2>
+        <p class="section-lead">Vue.js is my strongest tool. The rest I've used on real projects, some more deeply than others.</p>
+      </div>
+      <div class="skills" id="skill-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Let's talk about processes</h2>
+      <p>If you're building an ERP and want someone who cares about how the workflow feels, I'd be glad to hear about it.</p>
+    </div>
+    <div class="links end">
+      <a class="btn primary" href="https://github.com/NoeliaIntriago" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/noelia-intriago-s%C3%A1nchez-b42aa71a9/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <p class="fine wrap">© <span id="year">2026</span> Noelia Intriago. Ecuador.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
