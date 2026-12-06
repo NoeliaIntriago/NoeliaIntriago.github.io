@@ -336,6 +336,9 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 .map.anim .m-legacy li { animation-delay: calc(2.1s + var(--i) * 45ms); }
 .map.anim.in :is(li, .m-key, .m-core, div, path, circle) { animation-play-state: running; }
 .map.anim.in .m-wires :is(path, circle) { animation-play-state: running; } /* as specific as the wire rules above */
+/* phones: the arrow into the results comes with them */
+.map.anim .m-out::before { animation: m-fade .3s ease-out 1.7s both paused; }
+.map.anim.in .m-out::before { animation-play-state: running; }
 .map.done *, .map.done *::before, .map.done *::after { animation: none !important; }
 @keyframes m-from-left { from { opacity: 0; transform: translateX(-14px); } }
 @keyframes m-fade { from { opacity: 0; transform: translateY(4px); } }
