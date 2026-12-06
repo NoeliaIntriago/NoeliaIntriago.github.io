@@ -148,14 +148,26 @@
         </div>
       </div>
 
-      <h3 class="flow-title" data-i18n="case.flowTitle">How an invoice moves</h3>
-      <div class="flow" id="flow"></div>
-
-      <div class="case-cols">
-        <div>
+      <div class="case-block">
+        <div class="case-intro">
           <h3 data-i18n="case.problemTitle">The problem</h3>
           <p data-i18n="case.problem"></p>
         </div>
+        <h3 class="block-title" data-i18n="case.mapTitle">What a document record connects</h3>
+        <div class="map" id="case-map"></div>
+      </div>
+
+      <div class="case-block">
+        <h3 class="block-title" data-i18n="case.seqTitle">Approval, step by step</h3>
+        <div class="seq" id="case-seq"></div>
+      </div>
+
+      <div class="case-block">
+        <h3 class="block-title" data-i18n="case.decisionsTitle">Design decisions and trade-offs</h3>
+        <ol class="decisions" id="case-decisions"></ol>
+      </div>
+
+      <div class="case-cols">
         <div>
           <h3 data-i18n="case.changedTitle">What we changed</h3>
           <ul class="hl" id="case-changed"></ul>
@@ -163,7 +175,9 @@
         <div>
           <h3 data-i18n="case.roleTitle">My part</h3>
           <p data-i18n="case.role"></p>
-          <h3 class="sub" data-i18n="case.nextTitle">Still improving</h3>
+        </div>
+        <div>
+          <h3 data-i18n="case.nextTitle">Still improving</h3>
           <ul class="hl" id="case-next"></ul>
         </div>
       </div>

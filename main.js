@@ -87,9 +87,26 @@
         <div class="b-x">${times(r.before, r.after)}</div>
         <div class="b-n">${esc(t['case.batches'].replace('{n}', r.nBefore))} → ${esc(t['case.batches'].replace('{n}', r.nAfter))}</div>
       </div>`).join('');
-    document.getElementById('flow').innerHTML = `
-      <div class="f-sources"><span class="f-label">${esc(t['case.sources'])}</span>${C.sources[lang].map(x => `<span class="f-src">${esc(x)}</span>`).join('')}</div>
-      ${C.steps[lang].map((st, i) => `<div class="f-step${i === 2 ? ' legacy' : ''}"><strong>${esc(st.t)}</strong><span>${esc(st.d)}</span></div>`).join('')}`;
+    const M = C.map;
+    const items = arr => arr.map(x => `<li>${esc(x)}</li>`).join('');
+    document.getElementById('case-map').innerHTML = `
+      <div class="m-col m-origins"><span class="m-label">${esc(t['case.mapOrigins'])}</span><ul>${items(M.origins[lang])}</ul></div>
+      <div class="m-core"><span class="m-states">${esc(t['case.mapStates'])}</span><strong>${esc(t['case.mapCenter'])}</strong><p>${esc(t['case.mapCenterText'])}</p></div>
+      <div class="m-col m-out">
+        <div><span class="m-label">${esc(t['case.mapErp'])}</span><ul>${items(M.erp[lang])}</ul></div>
+        <div class="m-legacy"><span class="m-label">${esc(t['case.mapLegacy'])}</span><ul class="m-chips">${items(M.legacy[lang])}</ul></div>
+      </div>`;
+    document.getElementById('case-seq').innerHTML = `
+      <div class="s-lanes" aria-hidden="true">${C.lanes[lang].map((l, i) => `<span style="grid-column:${i + 2}">${esc(l)}</span>`).join('')}</div>
+      <ol>${C.sequence.map((st, i) => `
+        <li class="s-step" style="--from:${st.from + 1};--to:${st.to + 2}">
+          <span class="s-n">${i + 1}</span>
+          <div class="s-card${st.to === 3 ? ' touches-legacy' : ''}">
+            <span class="s-where">${esc(C.lanes[lang].slice(st.from - 1, st.to).join(' · '))}</span>
+            <strong>${esc(st[lang][0])}</strong><p>${esc(st[lang][1])}</p>
+          </div>
+        </li>`).join('')}</ol>`;
+    document.getElementById('case-decisions').innerHTML = C.decisions.map(d => `<li><strong>${esc(d[lang][0])}</strong><p>${esc(d[lang][1])}</p></li>`).join('');
     document.getElementById('case-changed').innerHTML = t['case.changed'].map(x => `<li>${esc(x)}</li>`).join('');
     document.getElementById('case-next').innerHTML = t['case.next'].map(x => `<li>${esc(x)}</li>`).join('');
 
