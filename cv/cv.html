@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
-  html, body { height: 297mm; overflow: hidden; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 10pt/1.5 Geist, system-ui, sans-serif; color: #1a0f1f; background: #fff; }
   .page { width: 210mm; padding: 14mm 16mm 10mm; display: grid; grid-template-columns: 1fr 58mm; gap: 0 10mm; align-content: start; }
@@ -46,7 +45,7 @@
       summary: "Full-stack developer with almost four years building an ERP with Laravel and Vue.js. I focus on making business processes easy to follow: understanding how a process really runs, then designing screens that keep it correct without slowing people down. Finishing a master's in cybersecurity.",
       experience: 'Experience',
       job: 'Software developer', jobDate: 'Feb 2023 – present',
-      jobText: "Develop features across the company's Laravel and Vue.js ERP, from database to interface. Work with the teams who use it to map processes and turn them into clear, reliable screens.",
+      jobText: "Develop features across the company's Laravel and Vue.js ERP, from database to interface, in purchasing, accounts payable and imports. Work with the teams who use it to map processes and turn them into clear, reliable screens. With my team, made accounts payable approval and its sync to the legacy system about 15 times faster on large batches (44 min to 2 min 42 s) through query, index and type-cast optimizations.",
       education: 'Education',
       master: "Master's in Cybersecurity", masterDate: 'In progress',
       masterText: 'Final project: php2shell-lab, an isolated lab that recreates a php2shell attack and lateral movement from a DMZ into a Windows domain, monitored with Wazuh.',
@@ -54,9 +53,9 @@
       projects: 'Selected projects',
       p: [
         ['DevActivityLog', '2025', 'Web app that turns freelance activity logs into PDF reports ready to sign. Vue 3, TypeScript, PrimeVue, pdfmake.'],
-        ['Dashboard ShriMP', '2024', 'ML forecast of shrimp feed production from climate and seasonal data, delivered in Streamlit.'],
-        ['ResRank', '2024', 'Campus restaurant ratings with student, owner and admin roles. React, Express, MySQL, Leaflet.']
+        ['Dashboard ShriMP', '2024', 'ML forecast of shrimp feed production from climate and seasonal data, delivered in Streamlit.']
       ],
+      erp: 'ERP processes', erpTags: ['Purchasing', 'Accounts payable', 'Imports', 'Inventory', 'Finance', 'Petty cash', 'Tax'],
       skills: 'Skills', daily: 'Daily at work', used: 'Used in projects', sec: 'Security lab',
       languages: 'Languages', langs: ['Spanish, native', 'English, B2']
     },
@@ -66,7 +65,7 @@
       summary: 'Desarrolladora full-stack con casi cuatro años construyendo un ERP con Laravel y Vue.js. Me enfoco en que los procesos de negocio sean fáciles de seguir: entender cómo funciona realmente un proceso y diseñar pantallas que lo mantengan correcto sin frenar a nadie. Terminando una maestría en ciberseguridad.',
       experience: 'Experiencia',
       job: 'Desarrolladora de software', jobDate: 'Feb 2023 – actualidad',
-      jobText: 'Desarrollo funcionalidades en todo el ERP de la empresa, hecho con Laravel y Vue.js, desde la base de datos hasta la interfaz. Trabajo con los equipos que lo usan para entender sus procesos y convertirlos en pantallas claras y confiables.',
+      jobText: 'Desarrollo funcionalidades en el ERP de la empresa, hecho con Laravel y Vue.js, desde la base de datos hasta la interfaz, en Compras, Cuentas por Pagar e Importaciones. Trabajo con los equipos que lo usan para entender sus procesos y convertirlos en pantallas claras y confiables. Con mi equipo, logramos que la aprobación de Cuentas por Pagar y su sincronización con el legacy sea unas 15 veces más rápida en lotes grandes (de 44 min a 2 min 42 s), optimizando queries, índices y casts.',
       education: 'Educación',
       master: 'Maestría en Ciberseguridad', masterDate: 'En curso',
       masterText: 'Proyecto final: php2shell-lab, un laboratorio reproducible que recrea un ataque php2shell y el movimiento lateral desde una DMZ hacia un dominio Windows, monitoreado con Wazuh.',
@@ -74,9 +73,9 @@
       projects: 'Proyectos destacados',
       p: [
         ['DevActivityLog', '2025', 'Aplicación web que convierte registros de actividades freelance en reportes PDF listos para firmar. Vue 3, TypeScript, PrimeVue, pdfmake.'],
-        ['Dashboard ShriMP', '2024', 'Pronóstico con ML de la producción de alimento para camarón a partir de datos climáticos y estacionales, presentado en Streamlit.'],
-        ['ResRank', '2024', 'Calificación de restaurantes del campus con roles de estudiante, dueño y administrador. React, Express, MySQL, Leaflet.']
+        ['Dashboard ShriMP', '2024', 'Pronóstico con ML de la producción de alimento para camarón a partir de datos climáticos y estacionales, presentado en Streamlit.']
       ],
+      erp: 'Procesos ERP', erpTags: ['Compras', 'Cuentas por Pagar', 'Importaciones', 'Inventario', 'Financiero', 'Caja Chica', 'Tributación'],
       skills: 'Habilidades', daily: 'En el día a día', used: 'Usado en proyectos', sec: 'Laboratorio de seguridad',
       languages: 'Idiomas', langs: ['Español, nativo', 'Inglés, B2']
     }
@@ -110,6 +109,7 @@
       </section>
     </main>
     <aside class="side">
+      <section><h2>${T.erp}</h2>${tags(T.erpTags)}</section>
       <section><h2>${T.skills}</h2>
         <div class="group"><h3>${T.daily}</h3>${tags(['Vue.js', 'Laravel', 'MySQL', 'PostgreSQL'])}</div>
         <div class="group"><h3>${T.used}</h3>${tags(['TypeScript', 'React', 'Angular', 'Node.js', 'Python', 'Streamlit', 'MongoDB', 'PrimeVue'])}</div>

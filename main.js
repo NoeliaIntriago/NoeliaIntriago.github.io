@@ -21,7 +21,7 @@
       navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['work', 'projects', 'skills', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
+  ['work', 'case', 'projects', 'skills', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
 
   /* ---------- Helpers ---------- */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -58,11 +58,40 @@
     document.title = t['meta.title'];
     document.querySelector('meta[name=description]').setAttribute('content', t['meta.description']);
 
-    document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
+    document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if (typeof v === 'string') el.textContent = v; });
     document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = t[el.dataset.i18nHtml]; if (v) el.innerHTML = v; }); // trusted strings from i18n.js
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = t[el.dataset.i18nAria]; if (v) el.setAttribute('aria-label', v); });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     document.getElementById('cv-link').setAttribute('href', `cv/noelia-intriago-cv-${lang}.pdf`);
+
+
+    /* ---------- Case study ---------- */
+    const C = window.CASE;
+    const dur = sec => sec < 60 ? `${sec} s` : `${Math.floor(sec / 60)} min${sec % 60 ? ` ${sec % 60} s` : ''}`;
+    const times = (a, b) => { const x = a / b; return (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString(lang) + '×'; };
+    const num = n => n.toLocaleString(lang);
+    const big = C.sizes[C.sizes.length - 1];
+    document.getElementById('case-figs').innerHTML = `
+      <div class="fig-big"><span class="was">${dur(C.largest.before)}</span><strong>${dur(C.largest.after)}</strong><span class="lbl">${esc(t['case.fig1'])}</span></div>
+      <div class="fig-row">
+        <div><strong>${times(big.before, big.after)}</strong><span class="lbl">${esc(t['case.fig2'])}</span></div>
+        <div><span class="was">${num(C.perDoc.before)} s</span> <strong>${num(C.perDoc.after)} s</strong><span class="lbl">${esc(t['case.fig3'])}</span></div>
+      </div>`;
+    document.getElementById('batch-rows').innerHTML = C.sizes.map(r => `
+      <div class="b-row">
+        <div class="b-label">${esc(r[lang])}</div>
+        <div class="b-bars">
+          <div class="bar before" style="width:100%"><span>${dur(r.before)}</span></div>
+          <div class="bar now" style="width:${Math.max(r.after / r.before * 100, 2).toFixed(1)}%"><span>${dur(r.after)}</span></div>
+        </div>
+        <div class="b-x">${times(r.before, r.after)}</div>
+        <div class="b-n">${esc(t['case.batches'].replace('{n}', r.nBefore))} → ${esc(t['case.batches'].replace('{n}', r.nAfter))}</div>
+      </div>`).join('');
+    document.getElementById('flow').innerHTML = `
+      <div class="f-sources"><span class="f-label">${esc(t['case.sources'])}</span>${C.sources[lang].map(x => `<span class="f-src">${esc(x)}</span>`).join('')}</div>
+      ${C.steps[lang].map((st, i) => `<div class="f-step${i === 2 ? ' legacy' : ''}"><strong>${esc(st.t)}</strong><span>${esc(st.d)}</span></div>`).join('')}`;
+    document.getElementById('case-changed').innerHTML = t['case.changed'].map(x => `<li>${esc(x)}</li>`).join('');
+    document.getElementById('case-next').innerHTML = t['case.next'].map(x => `<li>${esc(x)}</li>`).join('');
 
     const f = window.FEATURED, fl = f[lang];
     document.getElementById('featured').innerHTML = `
@@ -128,7 +157,7 @@
       return `
       <div class="skill-row">
         <div><h3>${esc(l.group)}</h3><p>${esc(l.note)}</p></div>
-        ${tagList(l.tags || s.tags, s.strong || [])}
+        ${tagList(l.tags || s.tags, s.strongBy ? s.strongBy[lang] : (s.strong || []))}
       </div>`;
     }).join('');
   };

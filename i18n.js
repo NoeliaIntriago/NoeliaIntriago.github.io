@@ -31,12 +31,33 @@ window.I18N = {
     'work.lead': 'Almost four years on an ERP that runs real business processes every day.',
     'work.job.title': 'Software developer',
     'work.job.date': 'Feb 2023 – now',
-    'work.job.text': "I develop features across the company's Laravel and Vue.js ERP, from the database to the interface. Much of my work starts as a conversation with the teams who use it: mapping how a process really runs, then shaping the screens so it stays correct without slowing anyone down.",
+    'work.job.text': "I develop features across the company's Laravel and Vue.js ERP, from the database to the interface, in the administrative modules: purchasing, accounts payable and imports. This year I've focused on improving their interface. Much of my work starts as a conversation with the teams who use it: mapping how a process really runs, then shaping the screens so it stays correct without slowing anyone down.",
     'work.master.title': "Master's in Cybersecurity",
     'work.master.date': 'In progress',
     'work.master.text': 'The coursework gave me the theory. My final project, <a href="#projects">php2shell-lab</a>, is where I\'m building the hands-on side by reproducing a real web attack end to end.',
     'work.degree.title': 'Computing Science Engineer',
     'work.degree.text': 'Graduation project: <a href="#projects">Dashboard ShriMP</a>, a machine-learning forecast for shrimp feed production.',
+    'nav.case': 'Case study',
+    'case.title': 'Accounts payable: from 44 minutes to under 3',
+    'case.lead': "Approving invoices in our ERP also writes them into the company's legacy system. My team and I made that step around 15 times faster on large batches, without changing how the accounts payable team works.",
+    'case.fig1': 'largest batch, about 97 documents',
+    'case.fig2': 'faster on batches of more than 50 documents',
+    'case.fig3': 'per document within a batch',
+    'case.chartTitle': 'The bigger the batch, the bigger the gain',
+    'case.chartNote': "Time from the start of a batch to its last document. Before: batches processed before the fixes. Now: batches since 23 Nov 2026, with the current 0.5 s pause between documents. Source: the ERP's job logs.",
+    'case.before': 'Before',
+    'case.now': 'Now',
+    'case.batches': '{n} batches',
+    'case.flowTitle': 'How an invoice moves',
+    'case.sources': 'An invoice comes from',
+    'case.problemTitle': 'The problem',
+    'case.problem': "Invoices enter the new ERP from several sources, are created, and then approved. Approval is when the ERP writes the provision, payments and accounting entries into the legacy system (PostgreSQL to MySQL 5.6), which works only in USD. Foreign documents can use one exchange rate when registered and another when paid. With large batches, approving could take most of an hour.",
+    'case.changedTitle': 'What we changed',
+    'case.changed': ['Fixed how the accounting stored procedure used cursors', 'Removed transaction-control statements from inside the procedure', 'Stored precalculated values in tables instead of recalculating them on every run', 'Added indexes to the legacy tables', 'Added explicit casts so type mismatches no longer stopped MySQL from using those indexes'],
+    'case.roleTitle': 'My part',
+    'case.role': "The accounting query was first written by my manager, who knows the legacy tables in depth, and my team lead extended it to new cases. I made several of the optimizations and requested the legacy indexes. The cast fix behind the drop in accounting time is mine.",
+    'case.nextTitle': 'Still improving',
+    'case.next': ['Expense accounts come from configuration tables by process and division, so users stop changing them by hand', 'Proposed: adjustment journals that record the exchange-rate difference in accounting while the legacy process stays as it is', 'Ongoing interface improvements with the accounts payable team'],
     'projects.title': 'Projects',
     'projects.lead': 'Things I built to solve my own problems, finish a degree, or learn something properly.',
     'projects.private': 'Private repository',
@@ -81,12 +102,33 @@ window.I18N = {
     'work.lead': 'Casi cuatro años en un ERP que sostiene procesos de negocio reales todos los días.',
     'work.job.title': 'Desarrolladora de software',
     'work.job.date': 'Feb 2023 – actualidad',
-    'work.job.text': 'Desarrollo funcionalidades en todo el ERP de la empresa, hecho con Laravel y Vue.js, desde la base de datos hasta la interfaz. Gran parte de mi trabajo empieza como una conversación con los equipos que lo usan: entender cómo funciona realmente un proceso y diseñar las pantallas para que se mantenga correcto sin frenar a nadie.',
+    'work.job.text': 'Desarrollo funcionalidades en el ERP de la empresa, hecho con Laravel y Vue.js, desde la base de datos hasta la interfaz, en los módulos administrativos: Compras, Cuentas por Pagar e Importaciones. Este año me he enfocado en mejorar su interfaz. Gran parte de mi trabajo empieza como una conversación con los equipos que lo usan: entender cómo funciona realmente un proceso y diseñar las pantallas para que se mantenga correcto sin frenar a nadie.',
     'work.master.title': 'Maestría en Ciberseguridad',
     'work.master.date': 'En curso',
     'work.master.text': 'Las materias me dieron la teoría. Mi proyecto final, <a href="#projects">php2shell-lab</a>, es donde construyo la parte práctica, reproduciendo un ataque web real de principio a fin.',
     'work.degree.title': 'Ingeniera en Ciencias de la Computación',
     'work.degree.text': 'Proyecto de graduación: <a href="#projects">Dashboard ShriMP</a>, un pronóstico con machine learning de la producción de alimento para camarón.',
+    'nav.case': 'Caso',
+    'case.title': 'Cuentas por Pagar: de 44 minutos a menos de 3',
+    'case.lead': 'Aprobar facturas en nuestro ERP también las registra en el sistema legacy de la empresa. Con mi equipo logramos que ese paso sea unas 15 veces más rápido en lotes grandes, sin cambiar la forma de trabajar del equipo de Cuentas por Pagar.',
+    'case.fig1': 'el lote más grande, unos 97 documentos',
+    'case.fig2': 'más rápido en lotes de más de 50 documentos',
+    'case.fig3': 'por documento dentro de un lote',
+    'case.chartTitle': 'Cuanto más grande el lote, mayor la mejora',
+    'case.chartNote': 'Tiempo desde que empieza un lote hasta su último documento. Antes: lotes procesados antes de las correcciones. Ahora: lotes desde el 23 de noviembre de 2026, con la pausa actual de 0,5 s entre documentos. Fuente: los registros del job del ERP.',
+    'case.before': 'Antes',
+    'case.now': 'Ahora',
+    'case.batches': '{n} lotes',
+    'case.flowTitle': 'Cómo se mueve una factura',
+    'case.sources': 'Una factura llega desde',
+    'case.problemTitle': 'El problema',
+    'case.problem': 'Las facturas entran al nuevo ERP desde varios orígenes, se crean y luego se aprueban. En la aprobación, el ERP genera en el sistema legacy (de PostgreSQL a MySQL 5.6) la provisión, los abonos y la contabilidad, y el legacy trabaja todo en USD. Los documentos del exterior pueden tener una tasa de cambio al registrarse y otra al pagarse. Con lotes grandes, aprobar podía tomar casi una hora.',
+    'case.changedTitle': 'Qué cambiamos',
+    'case.changed': ['Corregimos el uso de cursores en el procedimiento de contabilización', 'Retiramos los controles de transacción (begin, commit, rollback) dentro del procedimiento', 'Guardamos cálculos en tablas para consultarlos en lugar de recalcularlos en cada ejecución', 'Agregamos índices a las tablas legacy', 'Agregamos casts explícitos para que las diferencias de tipo no impidieran a MySQL usar esos índices'],
+    'case.roleTitle': 'Mi parte',
+    'case.role': 'El query contabilizador lo escribió primero mi jefe, que conoce a fondo las tablas del legacy, y mi líder de equipo lo amplió para los nuevos casos. Yo hice varias de las optimizaciones y solicité los índices en el legacy. El cast que redujo el tiempo de contabilización es mío.',
+    'case.nextTitle': 'Lo que sigue',
+    'case.next': ['Las cuentas contables del gasto salen de tablas de configuración por proceso y división, para que los usuarios no tengan que cambiarlas a mano', 'En propuesta: diarios de ajuste para reflejar contablemente el diferencial cambiario, manteniendo el proceso actual en el legacy', 'Mejoras continuas de la interfaz junto al equipo de Cuentas por Pagar'],
     'projects.title': 'Proyectos',
     'projects.lead': 'Cosas que construí para resolver mis propios problemas, terminar una carrera o aprender algo a fondo.',
     'projects.private': 'Repositorio privado',
@@ -220,6 +262,9 @@ window.PROJECTS = [
 
 /* ---------- Skills ---------- */
 window.SKILLS = [
+  { en: { group: 'ERP processes', note: 'Daily, and familiar', tags: ['Purchasing', 'Accounts payable', 'Imports', 'Inventory', 'Finance', 'Petty cash', 'Tax'] },
+    es: { group: 'Procesos ERP', note: 'Del día a día, y conocidos', tags: ['Compras', 'Cuentas por Pagar', 'Importaciones', 'Inventario', 'Financiero', 'Caja Chica', 'Tributación'] },
+    strongBy: { en: ['Purchasing', 'Accounts payable', 'Imports'], es: ['Compras', 'Cuentas por Pagar', 'Importaciones'] } },
   { tags: ['Vue.js', 'Laravel', 'MySQL', 'PostgreSQL'], strong: ['Vue.js'],
     en: { group: 'Daily at work', note: 'The ERP stack I use in production' },
     es: { group: 'En el día a día', note: 'El stack del ERP que uso en producción' } },
@@ -232,3 +277,33 @@ window.SKILLS = [
   { en: { group: 'Languages', note: 'Spoken', tags: ['Spanish, native', 'English, B2'] },
     es: { group: 'Idiomas', note: 'Hablados', tags: ['Español, nativo', 'Inglés, B2'] } }
 ];
+
+/* ---------- Case study: accounts payable batch times (seconds) ---------- */
+window.CASE = {
+  largest: { before: 2640, after: 162 },
+  perDoc: { before: 1.9, after: 1.3 },
+  sizes: [
+    { en: '1–5 documents', es: '1 a 5 documentos', before: 6, after: 4, nBefore: 151, nAfter: 45 },
+    { en: '6–20 documents', es: '6 a 20 documentos', before: 114, after: 12, nBefore: 98, nAfter: 37 },
+    { en: '21–50 documents', es: '21 a 50 documentos', before: 489, after: 34, nBefore: 21, nAfter: 22 },
+    { en: 'More than 50', es: 'Más de 50', before: 1620, after: 109, nBefore: 15, nAfter: 12 }
+  ],
+  sources: {
+    en: ['Local purchase order (goods or services)', 'Import expense', 'Deductible petty-cash record', 'Fishing settlement'],
+    es: ['Orden de compra local (bien o servicio)', 'Gasto de importación', 'Registro de caja chica deducible', 'Liquidación de pesca']
+  },
+  steps: {
+    en: [
+      { t: 'Created', d: 'In the new ERP, with the exchange rate at registration' },
+      { t: 'Approved', d: 'Triggers the sync to the legacy system' },
+      { t: 'Legacy system', d: 'Provision, payments and accounting entries, all in USD' },
+      { t: 'Paid', d: 'Possibly at a different exchange rate' }
+    ],
+    es: [
+      { t: 'Creada', d: 'En el nuevo ERP, con la tasa de cambio del registro' },
+      { t: 'Aprobada', d: 'Dispara la sincronización con el legacy' },
+      { t: 'Sistema legacy', d: 'Provisión, abonos y contabilidad, todo en USD' },
+      { t: 'Pagada', d: 'Posiblemente con otra tasa de cambio' }
+    ]
+  }
+};
