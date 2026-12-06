@@ -256,27 +256,39 @@
 
   render(window.I18N[root.lang] ? root.lang : 'en');
 
-  /* ---------- Case figures: count up and grow the bars once, on load ---------- */
+  /* ---------- Case figures: the headline numbers count up on load; the chart grows when it is in view ---------- */
   const caseSection = document.getElementById('case');
-  if (caseSection && document.getElementById('case-figs') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const whenVisible = (el, fn, threshold = .3) => {
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
+    io.observe(el);
+  };
+  if (caseSection && document.getElementById('case-figs') && motionOK) {
     const fmt = (kind, v, final) => {
-      const lang = root.lang;
       if (kind === 'dur') { const s = Math.round(v); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`; }
       const x = final >= 10 ? Math.round(v) : Math.round(v * 10) / 10;
-      return x.toLocaleString(lang) + '×';
+      return x.toLocaleString(root.lang) + '×';
     };
-    const counters = [...caseSection.querySelectorAll('[data-to]')].map(el => ({ el, to: +el.dataset.to, kind: el.dataset.kind }));
     const from = c => c.kind === 'x' ? 1 : 0; // times start at "no faster", durations at zero
-    counters.forEach(c => { c.el.textContent = fmt(c.kind, from(c), c.to); });
-    caseSection.classList.add('figs-play');
-    const start = performance.now() + 150, span = 2000, ease = p => 1 - Math.pow(1 - p, 3);
-    const tick = now => {
-      const p = Math.min(Math.max((now - start) / span, 0), 1);
-      counters.forEach(c => { if (c.el.isConnected) c.el.textContent = fmt(c.kind, from(c) + (c.to - from(c)) * ease(p), c.to); });
-      if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(() => caseSection.classList.remove('figs-play'), 800); // a language switch later won't replay it
+    const countUp = (els, done) => {
+      const counters = els.map(el => ({ el, to: +el.dataset.to, kind: el.dataset.kind }));
+      const start = performance.now() + 150, span = 2000, ease = p => 1 - Math.pow(1 - p, 3);
+      const tick = now => {
+        const p = Math.min(Math.max((now - start) / span, 0), 1);
+        counters.forEach(c => { if (c.el.isConnected) c.el.textContent = fmt(c.kind, from(c) + (c.to - from(c)) * ease(p), c.to); });
+        if (p < 1) requestAnimationFrame(tick); else setTimeout(done, 800); // a language switch later won't replay it
+      };
+      requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    const zero = els => els.forEach(el => { el.textContent = fmt(el.dataset.kind, el.dataset.kind === 'x' ? 1 : 0, +el.dataset.to); });
+    const head = [...document.querySelectorAll('#case-figs [data-to]')];
+    const chart = document.querySelector('.batch'), bars = [...chart.querySelectorAll('[data-to]')];
+    zero(head); zero(bars);
+    caseSection.classList.add('figs-play');
+    chart.classList.add('bars-play', 'wait');
+    countUp(head, () => caseSection.classList.remove('figs-play'));
+    whenVisible(chart, () => { chart.classList.remove('wait'); countUp(bars, () => chart.classList.remove('bars-play')); });
   }
 
   /* ---------- Case map: play its build-up once, when it scrolls into view ---------- */
@@ -292,10 +304,20 @@
     mapObserver.observe(caseMap);
   }
 
-  /* ---------- Route: type "Now" when the travelling document arrives ---------- */
+  /* ---------- Route: plays when it scrolls into view; "Now" types itself when the document arrives ---------- */
+  const route = document.querySelector('.route');
   const nowLabel = document.querySelector('.stop.now .when');
-  const animated = nowLabel && matchMedia('(min-width: 601px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (animated) {
+  if (route) {
+    // the vertical (phone) route travels to the real station positions
+    const measure = () => {
+      const stops = route.querySelectorAll('.stop');
+      route.style.setProperty('--y2', stops[1].offsetTop + 'px');
+      route.style.setProperty('--y3', stops[2].offsetTop + 'px');
+    };
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(route);
+  }
+  if (route && nowLabel && motionOK) {
     const full = nowLabel.textContent;
     nowLabel.textContent = '';
     const type = () => {
@@ -311,9 +333,13 @@
       };
       tick();
     };
-    const travel = document.getAnimations().find(a => a.animationName === 'travel');
-    if (travel) travel.finished.then(type, type);
-    else setTimeout(type, 3600);
+    route.classList.add('wait');
+    whenVisible(route, () => {
+      route.classList.remove('wait');
+      const travel = document.getAnimations().find(a => a.animationName === 'travel' || a.animationName === 'vtravel');
+      if (travel) travel.finished.then(type, type);
+      else setTimeout(type, 3600);
+    }, .25);
   } else if (nowLabel) {
     nowLabel.classList.add('typing');
   }

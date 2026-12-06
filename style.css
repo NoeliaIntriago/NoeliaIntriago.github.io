@@ -126,6 +126,10 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 @keyframes toss { 0% { opacity: 0; transform: translateY(0) rotate(0); } 12% { opacity: 1; } 45% { transform: translate(4px, -52px) rotate(-200deg); animation-timing-function: ease-in; } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -14px) rotate(-360deg); } }
 @keyframes caret { 50% { opacity: 0; } }
 @keyframes travel { 0% { left: 2px; opacity: 0; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 9% { left: 2px; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 45%, 64% { left: calc(25% + 2px); animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 100% { left: calc(50% + 2px); opacity: 1; } }
+@keyframes vtravel { 0% { top: -1px; opacity: 0; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 9% { top: -1px; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 45%, 64% { top: calc(var(--y2) - 1px); animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 100% { top: calc(var(--y3) - 1px); opacity: 1; } }
+@keyframes vfill { 0%, 9% { background-size: 100% 13px, auto; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 45%, 64% { background-size: 100% calc(var(--y2) + 13px), auto; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } }
+/* main.js holds the route with .wait until it scrolls into view (on phones it sits below the fold) */
+.route.wait::before, .route.wait::after, .route.wait .stop-in, .route.wait .stop::before, .route.wait .stop::after { animation-play-state: paused; }
 @keyframes fill { 0%, 9% { background-size: 13px 100%, auto; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 45%, 64% { background-size: calc(25% + 13px) 100%, auto; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } }
 .stop { position: relative; padding: 48px 16px 0 0; }
 .stop-in { display: grid; gap: 4px; align-content: start; color: inherit; text-decoration: none; }
@@ -275,9 +279,10 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 .k.now, .bar.now { background: var(--hero-rose); }
 /* On load: bars grow (old time first, then the new one), counters run in main.js,
    and the per-document figure arrives last */
-.figs-play .bar { animation: m-grow 1.1s cubic-bezier(.2, .7, .2, 1) calc(150ms + var(--r) * 110ms) both; }
-.figs-play .bar.now { animation-delay: calc(.7s + var(--r) * 110ms); }
-.figs-play .bar span { animation: m-fade .3s ease-out calc(1.5s + var(--r) * 110ms) both; }
+.bars-play .bar { animation: m-grow 1.1s cubic-bezier(.2, .7, .2, 1) calc(150ms + var(--r) * 110ms) both; }
+.bars-play .bar.now { animation-delay: calc(.7s + var(--r) * 110ms); }
+.bars-play .bar span { animation: m-fade .3s ease-out calc(1.5s + var(--r) * 110ms) both; }
+.bars-play.wait .bar, .bars-play.wait .bar span { animation-play-state: paused; } /* until the chart scrolls into view */
 .figs-play .fig-late { animation: m-fade .5s ease-out 2.2s both; }
 @keyframes m-grow { from { width: 0; } }
 .fig-big strong, .fig-row strong, .b-x { font-variant-numeric: tabular-nums; }
@@ -444,9 +449,9 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 @media (max-width: 600px) {
   .nav-links a { font-size: 14px; }
   .route { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .route::before { left: 11px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; background: linear-gradient(180deg, var(--hero-rose) 0 70%, var(--hero-line) 70%); animation: none; }
-  .route::after, .stop.now::after, .stop:nth-child(2)::after { display: none; }
-  .stop::before, .stop.now::before, .stop-in, .stop.next .stop-in { animation: none; }
+  /* vertical route: same story, the document travels down; --y2 / --y3 (ESPOL, Now) come from main.js */
+  .route::before { left: 11px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; background: linear-gradient(var(--hero-rose), var(--hero-rose)) 0 0 / 100% calc(var(--y3, 70%) + 13px) no-repeat, var(--hero-line); animation-name: vfill; }
+  .route::after { left: 2px; top: calc(var(--y3, 0px) - 1px); animation-name: vtravel; }
   .stop { padding: 0 0 0 48px; }
   .skill-row { grid-template-columns: minmax(0, 1fr); }
   .c-head { grid-template-columns: 52px minmax(0, 1fr); }
@@ -485,4 +490,7 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
   .stop:nth-child(2)::after { display: none; }
   .typing::after { animation: none; }
   .card:hover { transform: none; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .route::after { left: 2px; }
 }
