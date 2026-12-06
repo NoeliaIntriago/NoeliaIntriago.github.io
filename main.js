@@ -58,20 +58,32 @@
     const map = document.getElementById('case-map'), svg = map && map.querySelector('.m-wires');
     if (!svg) return;
     if (!matchMedia('(min-width: 901px)').matches) { svg.innerHTML = ''; return; }
-    const M = map.getBoundingClientRect(), core = map.querySelector('.m-core').getBoundingClientRect();
-    const rel = r => ({ l: r.left - M.left, r: r.right - M.left, y: r.top - M.top + r.height / 2 });
-    const c = rel(core), srcs = [...map.querySelectorAll('.m-origins li')];
-    let out = srcs.map((li, i) => {
-      const s = rel(li.getBoundingClientRect()), mid = (s.r + c.l) / 2;
+    // layout positions (offsets ignore the entrance transforms, so wires meet the boxes where they settle)
+    const rel = el => {
+      let x = 0, y = 0;
+      for (let e = el; e && e !== map; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+      return { l: x, r: x + el.offsetWidth, y: y + el.offsetHeight / 2 };
+    };
+    const c = rel(map.querySelector('.m-core')), srcs = [...map.querySelectorAll('.m-origins li')];
+    const wires = srcs.map((li, i) => {
+      const s = rel(li), mid = (s.r + c.l) / 2;
       const y = c.y + (i - (srcs.length - 1) / 2) * 5; // land side by side on the record's edge
-      const legacy = li.closest('.m-from-legacy');
-      return `<path class="${legacy ? 'l' : 'e'}" style="--i:${i}" ${legacy ? '' : 'pathLength="1"'} d="M${s.r} ${s.y} C${mid} ${s.y} ${mid} ${y} ${c.l} ${y}"/>`;
-    }).join('');
-    out += [...map.querySelectorAll('.m-out > div')].map((box, i) => {
-      const b = rel(box.getBoundingClientRect()), mid = (c.r + b.l) / 2;
-      return `<path class="o" style="--i:${i}" pathLength="1" d="M${c.r} ${c.y} C${mid} ${c.y} ${mid} ${b.y} ${b.l} ${b.y}"/><circle class="o" style="--i:${i}" cx="${b.l}" cy="${b.y}" r="4"/>`;
-    }).join('');
-    svg.innerHTML = out;
+      return { cls: li.closest('.m-from-legacy') ? 'l' : 'e', i, d: `M${s.r} ${s.y} C${mid} ${s.y} ${mid} ${y} ${c.l} ${y}` };
+    });
+    const ends = [...map.querySelectorAll('.m-out > div')].map((box, i) => {
+      const b = rel(box), mid = (c.r + b.l) / 2;
+      wires.push({ cls: 'o', i, d: `M${c.r} ${c.y} C${mid} ${c.y} ${mid} ${b.y} ${b.l} ${b.y}` });
+      return { i, x: b.l, y: b.y };
+    });
+    const paths = svg.querySelectorAll('path'), dots = svg.querySelectorAll('circle');
+    if (paths.length === wires.length && dots.length === ends.length) {
+      // only move them: replacing the elements would restart their entrance animation
+      wires.forEach((w, k) => paths[k].setAttribute('d', w.d));
+      ends.forEach((e, k) => { dots[k].setAttribute('cx', e.x); dots[k].setAttribute('cy', e.y); });
+      return;
+    }
+    svg.innerHTML = wires.map(w => `<path class="${w.cls}" style="--i:${w.i}" ${w.cls === 'l' ? '' : 'pathLength="1"'} d="${w.d}"/>`).join('')
+      + ends.map(e => `<circle class="o" style="--i:${e.i}" cx="${e.x}" cy="${e.y}" r="4"/>`).join('');
   };
   let mapFrame;
   addEventListener('resize', () => { cancelAnimationFrame(mapFrame); mapFrame = requestAnimationFrame(drawMap); });
