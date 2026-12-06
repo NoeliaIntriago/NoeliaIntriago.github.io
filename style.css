@@ -29,6 +29,7 @@
 :root[data-theme=dark] { color-scheme: dark; }
 
 * { box-sizing: border-box; min-width: 0; }
+*::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Geist, system-ui, sans-serif; overflow-x: clip; }
 img, svg { max-width: 100%; }
@@ -188,6 +189,10 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 .t-fig .was { display: block; color: var(--hero-muted); text-decoration: line-through; font-size: 20px; }
 .t-fig strong { display: block; font-size: clamp(44px, 5.5vw, 76px); font-weight: 300; letter-spacing: -.045em; line-height: 1; color: var(--hero-rose); white-space: nowrap; }
 
+/* Case page: footer set apart from the dark case band */
+.case-page .contact { background: #241529; border-top: 1px solid var(--hero-line); }
+.case-page .contact .fine { border-top-color: #3a2645; }
+
 /* Case page: nav back link */
 .nav-links a.back { color: var(--hero-ink); }
 .case-page .case { padding-top: clamp(32px, 5vw, 72px); }
@@ -210,9 +215,9 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 
 /* Wide card: text left, screenshot bleeding off the right edge */
 .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(24px, 3vw, 40px); }
-.wide .shot { order: 2; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; padding: clamp(24px, 3vw, 40px) 0 0 clamp(24px, 3vw, 40px); border-bottom: 0; border-left: 1px solid var(--edge); display: flex; flex-direction: column; }
-.wide .shot-bar { border-right: 0; border-radius: 10px 0 0 0; }
-.wide .shot .shot-main { flex: 1; min-height: 300px; aspect-ratio: auto; border-right: 0; }
+.wide .shot { order: 2; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 0; border-bottom: 0; border-left: 1px solid var(--edge); display: flex; flex-direction: column; }
+.wide .shot-bar { border-radius: 10px 10px 0 0; }
+.wide .shot .shot-main { flex: 1; min-height: 300px; aspect-ratio: auto; }
 
 /* Case study: dark band, figures + batch chart + invoice flow */
 .case { background: var(--hero); color: var(--hero-ink); }
