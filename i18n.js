@@ -43,7 +43,7 @@ window.I18N = {
     'work.degree.text': 'Graduation project: <a href="#projects">Dashboard ShriMP</a>, a machine-learning forecast for shrimp feed production.',
     'nav.education': 'Education',
     'work.free.title': 'Freelance developer',
-    'work.free.date': 'Alongside my job',
+    'work.free.date': 'Now, alongside my job',
     'work.free.org': 'Independent projects',
     'work.free.text': 'Freelance software development alongside my main job. I built <a href="#projects">DevActivityLog</a> to log those hours and deliver the activity report in a standard format.',
     'edu.title': 'Education',
@@ -139,7 +139,7 @@ window.I18N = {
     'work.degree.text': 'Proyecto de graduación: <a href="#projects">Dashboard ShriMP</a>, un pronóstico con machine learning de la producción de alimento para camarón.',
     'nav.education': 'Educación',
     'work.free.title': 'Desarrolladora freelance',
-    'work.free.date': 'En paralelo',
+    'work.free.date': 'Actualidad, en paralelo',
     'work.free.org': 'Proyectos independientes',
     'work.free.text': 'Desarrollo de software freelance en paralelo a mi trabajo principal. Construí <a href="#projects">DevActivityLog</a> para registrar esas horas y entregar el reporte de actividades en un formato estándar.',
     'edu.title': 'Educación',
@@ -257,7 +257,7 @@ window.PROJECTS = [
       { src: 'assets/shrimp-products.jpg', en: 'Sales by product', es: 'Ventas por producto' }
     ],
     tags: ['Python', 'Machine learning', 'Streamlit', 'MySQL'],
-    thesis: null, // add the thesis URL here when the repository is back online
+    thesis: 'https://www.dspace.espol.edu.ec/handle/123456789/60502',
     repo: 'https://github.com/NoeliaIntriago/Dashboard-ShriMP',
     en: {
       status: 'Graduation project',
