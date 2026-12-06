@@ -327,24 +327,20 @@ h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045
 .map.anim .m-key { animation: m-fade .4s ease-out .5s both paused; }
 .map.anim .m-wires .e { animation: m-stroke .5s ease-out calc(250ms + var(--i) * 50ms) both paused; }
 .map.anim .m-wires .l { animation: m-fade .5s ease-out .7s both paused; }
-.map.anim .m-core { animation: m-light .5s cubic-bezier(.3, 1.4, .5, 1) .85s both paused; }
-.map.anim .m-states { animation: m-flash .6s ease-out 1.2s both paused; }
+.map.anim .m-core { animation: m-light .45s ease-out .85s both paused; }
 .map.anim .m-wires path.o { animation: m-stroke .4s ease-in calc(1.25s + var(--i) * 80ms) both paused; }
 .map.anim .m-wires circle.o { animation: m-fade .2s ease-out calc(1.6s + var(--i) * 80ms) both paused; }
 .map.anim .m-out > div { animation: m-from-right .45s ease-out 1.6s both paused; }
 .map.anim .m-out > .m-legacy { animation-delay: 1.7s; }
 .map.anim .m-out li { animation: m-fade .35s ease-out calc(1.8s + var(--i) * 70ms) both paused; }
 .map.anim .m-legacy li { animation-delay: calc(1.95s + var(--i) * 50ms); }
-.map.anim.in :is(li, .m-key, .m-core, .m-states, div, path, circle) { animation-play-state: running; }
+.map.anim.in :is(li, .m-key, .m-core, div, path, circle) { animation-play-state: running; }
 .map.done *, .map.done *::before, .map.done *::after { animation: none !important; }
 @keyframes m-from-left { from { opacity: 0; transform: translateX(-14px); } }
 @keyframes m-from-right { from { opacity: 0; transform: translateX(14px); } }
 @keyframes m-fade { from { opacity: 0; transform: translateY(4px); } }
-@keyframes m-draw { from { transform: scaleX(0); } }
 @keyframes m-stroke { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes m-branch { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes m-light { from { opacity: 0; transform: scale(.94); } }
-@keyframes m-flash { 40% { background: var(--on-rose); color: var(--hero-rose); } }
+@keyframes m-light { from { opacity: 0; } }
 
 /* Sequence in swimlanes */
 .seq { position: relative; }
