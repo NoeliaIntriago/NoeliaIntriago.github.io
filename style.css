@@ -77,6 +77,7 @@ section, footer { scroll-margin-top: 64px; }
 
 .hero-body { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: end; }
 h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 300; letter-spacing: -.045em; }
+.avatar { display: block; width: clamp(80px, 8vw, 112px); height: auto; margin-bottom: clamp(16px, 2vw, 28px); }
 .lede { font-size: clamp(18px, 1.8vw, 22px); margin-top: 24px; max-width: 34ch; color: var(--hero-ink); line-height: 1.45; }
 .hero-side p { color: var(--hero-muted); max-width: 46ch; }
 .hero-side p + p { margin-top: 12px; }
