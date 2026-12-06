@@ -71,9 +71,12 @@ window.I18N = {
     'case.mapCenter': 'Document record',
     'case.mapCenterText': "The supplier's invoice with its taxes, withholding, installment plan and a reserved link to its provision in the legacy system.",
     'case.mapStates': 'pending → approved',
-    'case.mapOrigins': 'Created from',
-    'case.mapErp': 'Generates in the ERP',
-    'case.mapLegacy': 'Writes to the legacy system',
+    'case.mapFromErp': 'Created from ERP modules',
+    'case.mapFromLegacy': 'or from data read from the legacy system',
+    'case.mapErp': 'On approval, it generates in the ERP',
+    'case.mapLegacy': 'and writes to the legacy system',
+    'case.keyErp': 'ERP module',
+    'case.keyLegacy': 'reads from the legacy system',
     'case.seqTitle': 'Approval, step by step',
     'case.decisionsTitle': 'Design decisions and trade-offs',
     'case.perfTitle': 'Making it fast',
@@ -167,9 +170,12 @@ window.I18N = {
     'case.mapCenter': 'Registro de documento',
     'case.mapCenterText': 'La factura del proveedor con sus impuestos, su retención, su pago en cuotas y un enlace reservado con su provisión en el legacy.',
     'case.mapStates': 'pendiente → aprobado',
-    'case.mapOrigins': 'Se crea desde',
-    'case.mapErp': 'Genera en el ERP',
-    'case.mapLegacy': 'Escribe en el legacy',
+    'case.mapFromErp': 'Se crea desde módulos del ERP',
+    'case.mapFromLegacy': 'o a partir de datos leídos del legacy',
+    'case.mapErp': 'Al aprobarse, genera en el ERP',
+    'case.mapLegacy': 'y escribe en el legacy',
+    'case.keyErp': 'módulo del ERP',
+    'case.keyLegacy': 'lee del legacy',
     'case.seqTitle': 'La aprobación, paso a paso',
     'case.decisionsTitle': 'Decisiones de diseño y trade-offs',
     'case.perfTitle': 'Hacerlo rápido',
@@ -339,9 +345,14 @@ window.CASE = {
     { en: 'More than 50', es: 'Más de 50', before: 1620, after: 109, nBefore: 15, nAfter: 12 }
   ],
   map: {
-    origins: {
-      en: ['Purchasing: goods and service delivery orders', 'Petty cash: replenishments', 'Imports: import expenses', 'Tax: purchase settlements issued by the company', 'Raw-material settlements (legacy)', 'Shipment expenses by lot (legacy)', 'Container logistics reconciliation (legacy)', 'Manual entry'],
-      es: ['Compras: órdenes de entrega de bienes y servicios', 'Caja chica: reposiciones', 'Importación: gastos de importación', 'Tributación: liquidaciones de compra', 'Liquidaciones de materia prima (legacy)', 'Gastos de embarque por lote (legacy)', 'Conciliación logística de contenedores (legacy)', 'Registro manual']
+    /* where a record can start: ERP modules, or data read from the legacy system */
+    fromErp: {
+      en: ['Purchasing: goods and service delivery orders', 'Petty cash: replenishments', 'Imports: import expenses', 'Tax: purchase settlements issued by the company', 'Manual entry'],
+      es: ['Compras: órdenes de entrega de bienes y servicios', 'Caja chica: reposiciones', 'Importación: gastos de importación', 'Tributación: liquidaciones de compra', 'Registro manual']
+    },
+    fromLegacy: {
+      en: ['Raw-material settlements', 'Shipment expenses by lot', 'Container logistics reconciliation'],
+      es: ['Liquidaciones de materia prima', 'Gastos de embarque por lote', 'Conciliación logística de contenedores']
     },
     erp: {
       en: ['Tax withholding, for tax reports', 'Payment orders, one per installment', 'Automatic offsets: advance, withholding or petty cash', 'Payment flow in treasury'],

@@ -52,6 +52,31 @@
   </svg>`;
 
   /* ---------- Render everything in one language ---------- */
+  /* Case map wires: a curve from every origin into the record, then one out to each result.
+     Drawn from the laid-out boxes, so it is redrawn on resize; phones stack the columns instead. */
+  const drawMap = () => {
+    const map = document.getElementById('case-map'), svg = map && map.querySelector('.m-wires');
+    if (!svg) return;
+    if (!matchMedia('(min-width: 901px)').matches) { svg.innerHTML = ''; return; }
+    const M = map.getBoundingClientRect(), core = map.querySelector('.m-core').getBoundingClientRect();
+    const rel = r => ({ l: r.left - M.left, r: r.right - M.left, y: r.top - M.top + r.height / 2 });
+    const c = rel(core), srcs = [...map.querySelectorAll('.m-origins li')];
+    let out = srcs.map((li, i) => {
+      const s = rel(li.getBoundingClientRect()), mid = (s.r + c.l) / 2;
+      const y = c.y + (i - (srcs.length - 1) / 2) * 5; // land side by side on the record's edge
+      const legacy = li.closest('.m-from-legacy');
+      return `<path class="${legacy ? 'l' : 'e'}" style="--i:${i}" ${legacy ? '' : 'pathLength="1"'} d="M${s.r} ${s.y} C${mid} ${s.y} ${mid} ${y} ${c.l} ${y}"/>`;
+    }).join('');
+    out += [...map.querySelectorAll('.m-out > div')].map((box, i) => {
+      const b = rel(box.getBoundingClientRect()), mid = (c.r + b.l) / 2;
+      return `<path class="o" style="--i:${i}" pathLength="1" d="M${c.r} ${c.y} C${mid} ${c.y} ${mid} ${b.y} ${b.l} ${b.y}"/><circle class="o" style="--i:${i}" cx="${b.l}" cy="${b.y}" r="4"/>`;
+    }).join('');
+    svg.innerHTML = out;
+  };
+  let mapFrame;
+  addEventListener('resize', () => { cancelAnimationFrame(mapFrame); mapFrame = requestAnimationFrame(drawMap); });
+  if (document.fonts) document.fonts.ready.then(drawMap);
+
   const render = lang => {
     const t = window.I18N[lang];
     root.lang = lang;
@@ -93,12 +118,18 @@
     const M = C.map;
     const items = arr => arr.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('');
     document.getElementById('case-map').innerHTML = `
-      <div class="m-col m-origins"><span class="m-label">${esc(t['case.mapOrigins'])}</span><ul>${items(M.origins[lang])}</ul></div>
+      <svg class="m-wires" aria-hidden="true"></svg>
+      <div class="m-col m-origins">
+        <div><span class="m-label">${esc(t['case.mapFromErp'])}</span><ul>${items(M.fromErp[lang])}</ul></div>
+        <div class="m-from-legacy"><span class="m-label">${esc(t['case.mapFromLegacy'])}</span><ul>${items(M.fromLegacy[lang])}</ul></div>
+        <p class="m-key" aria-hidden="true"><span><i></i>${esc(t['case.keyErp'])}</span><span><i class="d"></i>${esc(t['case.keyLegacy'])}</span></p>
+      </div>
       <div class="m-core"><span class="m-states">${esc(t['case.mapStates'])}</span><strong>${esc(t['case.mapCenter'])}</strong><p>${esc(t['case.mapCenterText'])}</p></div>
       <div class="m-col m-out">
         <div><span class="m-label">${esc(t['case.mapErp'])}</span><ul>${items(M.erp[lang])}</ul></div>
         <div class="m-legacy"><span class="m-label">${esc(t['case.mapLegacy'])}</span><ul class="m-chips">${items(M.legacy[lang])}</ul></div>
       </div>`;
+    drawMap();
     document.getElementById('case-seq').innerHTML = `
       <div class="s-lanes" aria-hidden="true">${C.lanes[lang].map((l, i) => `<span style="grid-column:${i + 2}">${esc(l)}</span>`).join('')}</div>
       <ol>${C.sequence.map((st, i) => `
